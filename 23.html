@@ -1,0 +1,3488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpine Ascents | Luxury Mountaineering &amp; High-Altitude Expedition Portal</title>
+
+<!-- Bootstrap 5.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --brown:#26160f;
+    --brown-mid:#3b2116;
+    --dark:#140d0a;
+    --gold:#f5b749;
+    --gold-light:#ffe3a6;
+    --accent:#c97b28;
+    --cream:#fcf5ed;
+    --cream-alt:#f6eadc;
+    --white:#fffdf9;
+    --olive:#3b5238;
+    --olive-light:#63855e;
+    --border:#ead3bf;
+    --ease-smooth:cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    padding-bottom:46px;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+}
+
+a{text-decoration:none;}
+
+section{
+    padding:76px 0;
+    scroll-margin-top:64px;
+    position:relative;
+}
+
+.bg-cream-alt{
+    background:var(--cream-alt);
+}
+
+.section-eyebrow{
+    display:block;
+    text-align:center;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+}
+
+.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:clamp(34px, 4.2vw, 48px);
+    text-align:center;
+    margin-bottom:36px;
+    color:var(--brown);
+    line-height:1.1;
+}
+
+.section-title span{
+    color:var(--accent);
+    font-style:italic;
+}
+
+.section-title::after{
+    content:'';
+    display:block;
+    width:72px;
+    height:3px;
+    background:linear-gradient(90deg, transparent, var(--gold), var(--accent), transparent);
+    margin:12px auto 0;
+    border-radius:4px;
+}
+
+/* =========================================================
+   SMOOTH GPU-ACCELERATED ANIMATIONS (ALWAYS VISIBLE SAFE)
+   ========================================================= */
+.reveal{
+    opacity:1;
+    transform:translate3d(0, 0, 0);
+    transition:opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+    will-change:opacity, transform;
+}
+
+.reveal.reveal-pending{
+    opacity:0;
+    transform:translate3d(0, 28px, 0);
+}
+
+.reveal.visible{
+    opacity:1 !important;
+    transform:translate3d(0, 0, 0) !important;
+}
+
+.reveal-delay-1{transition-delay:0.08s;}
+.reveal-delay-2{transition-delay:0.16s;}
+.reveal-delay-3{transition-delay:0.24s;}
+.reveal-delay-4{transition-delay:0.32s;}
+
+/* =========================================================
+   TOP BAR & STICKY SCROLL-SPY NAVBAR WITH SLIDING PILL
+   ========================================================= */
+.topbar{
+    background:var(--dark);
+    color:#f5e6d8;
+    padding:7px 4%;
+    font-size:12px;
+    border-bottom:1px solid rgba(245,183,73,.16);
+}
+
+.topbar i{
+    color:var(--gold);
+    margin-right:4px;
+}
+
+.navbar{
+    background:rgba(38,22,15,.96);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    padding:8px 3.5%;
+    min-height:62px;
+    position:sticky;
+    top:0;
+    z-index:1030;
+    box-shadow:0 8px 28px rgba(20,13,10,.28);
+    transition:padding 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth);
+}
+
+.brand{
+    color:#fff;
+    font-family:'Great Vibes',cursive;
+    font-size:30px;
+    line-height:1;
+    display:inline-flex;
+    flex-direction:column;
+    transition:transform 0.35s var(--ease-smooth), color 0.35s ease;
+    flex-shrink:0;
+}
+
+.brand:hover{
+    color:var(--gold);
+    transform:translate3d(0, -1px, 0);
+}
+
+.brand-main{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.brand-main i{
+    font-size:18px;
+    color:var(--gold);
+}
+
+.brand small{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:8.5px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold-light);
+    margin-top:2px;
+}
+
+/* Sliding Active Pill Container */
+.nav-scroll-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding:3px 0;
+}
+.nav-scroll-wrap::-webkit-scrollbar{
+    display:none;
+}
+
+#navSliderPill{
+    position:absolute;
+    top:3px;
+    left:0;
+    height:calc(100% - 6px);
+    background:var(--gold);
+    border-radius:22px;
+    box-shadow:0 4px 14px rgba(245,183,73,.42);
+    transition:transform 0.45s var(--ease-smooth), width 0.45s var(--ease-smooth);
+    z-index:0;
+    pointer-events:none;
+    will-change:transform, width;
+}
+
+.navbar-nav{
+    position:relative;
+    z-index:1;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:2px;
+}
+
+.nav-link{
+    color:#f7ece1!important;
+    font-weight:600;
+    font-size:12px;
+    padding:6px 11px!important;
+    border-radius:22px;
+    transition:color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+    white-space:nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    position:relative;
+    z-index:1;
+}
+
+.nav-link i{
+    font-size:13px;
+    color:var(--gold);
+    transition:color 0.3s ease, transform 0.35s var(--ease-smooth);
+}
+
+.nav-link:hover{
+    color:var(--gold-light)!important;
+    transform:translate3d(0, -1px, 0);
+}
+
+.nav-link.active{
+    color:var(--brown)!important;
+    font-weight:700;
+}
+
+.nav-link.active i{
+    color:var(--brown)!important;
+    transform:scale(1.15);
+}
+
+.search-box{
+    display:flex;
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    max-width:168px;
+    height:32px;
+    border:1px solid rgba(245,183,73,.5);
+}
+
+.search-box input{
+    width:130px;
+    border:0;
+    outline:none;
+    padding:2px 11px;
+    font-size:12px;
+}
+
+.search-box button{
+    background:var(--gold);
+    border:0;
+    padding:0 10px;
+    color:var(--brown);
+    font-size:12px;
+}
+
+.cart-btn{
+    background:var(--gold);
+    color:var(--brown);
+    border:0;
+    border-radius:22px;
+    padding:5px 13px;
+    height:32px;
+    font-size:12px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    transition:transform 0.3s var(--ease-smooth), background-color 0.3s ease;
+    flex-shrink:0;
+}
+
+.cart-btn:hover{
+    background:#fff;
+    transform:translate3d(0, -2px, 0);
+}
+
+.ai-nav-pill{
+    background:var(--olive);
+    color:#fffdf9;
+    border:1px solid rgba(245,183,73,.45);
+    border-radius:22px;
+    padding:5px 13px;
+    height:32px;
+    font-size:12px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    transition:transform 0.3s var(--ease-smooth), background-color 0.3s ease;
+    flex-shrink:0;
+    cursor:pointer;
+}
+
+.ai-nav-pill:hover{
+    background:var(--gold);
+    color:var(--brown);
+    transform:translate3d(0, -2px, 0);
+}
+
+/* =========================================================
+   FLOATING SIDE ICON DOCK (SLIDES ACTIVE INDICATOR ON SCROLL)
+   ========================================================= */
+.side-icon-dock{
+    position:fixed;
+    right:14px;
+    top:50%;
+    transform:translate3d(0, -50%, 0);
+    z-index:1025;
+    background:rgba(38,22,15,.92);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(245,183,73,.35);
+    border-radius:30px;
+    padding:6px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    box-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+
+#sideDockSlider{
+    position:absolute;
+    left:6px;
+    top:6px;
+    width:34px;
+    height:34px;
+    background:var(--gold);
+    border-radius:50%;
+    transition:transform 0.45s var(--ease-smooth);
+    z-index:0;
+    pointer-events:none;
+    will-change:transform;
+}
+
+.dock-item{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#f7ece1;
+    font-size:14px;
+    position:relative;
+    z-index:1;
+    transition:color 0.3s ease, transform 0.3s var(--ease-smooth);
+}
+
+.dock-item:hover{
+    color:var(--gold);
+    transform:scale(1.1);
+}
+
+.dock-item.active{
+    color:var(--brown);
+}
+
+.dock-item::before{
+    content:attr(data-label);
+    position:absolute;
+    right:44px;
+    background:var(--brown);
+    color:var(--gold-light);
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:8px;
+    white-space:nowrap;
+    opacity:0;
+    transform:translate3d(8px, 0, 0);
+    pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s var(--ease-smooth);
+    border:1px solid rgba(245,183,73,.3);
+}
+
+.dock-item:hover::before{
+    opacity:1;
+    transform:translate3d(0, 0, 0);
+}
+
+@media(max-width:1199px){
+    .navbar-nav{
+        flex-direction:column;
+        align-items:flex-start;
+        padding-top:10px;
+    }
+    #navSliderPill{
+        display:none;
+    }
+    .nav-link.active{
+        background:var(--gold);
+    }
+}
+
+@media(max-width:768px){
+    .side-icon-dock{
+        display:none;
+    }
+}
+
+/* =========================================================
+   CINEMATIC HERO CAROUSEL
+   ========================================================= */
+.hero-carousel{
+    padding:0;
+    position:relative;
+    background:radial-gradient(circle at 78% 48%, #47291a 0%, #26160f 58%, #140d0a 100%);
+    overflow:hidden;
+}
+
+.hero-glow{
+    position:absolute;
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(245,183,73,0.16) 0%, transparent 70%);
+    top:50%;
+    right:6%;
+    transform:translate3d(0, -50%, 0);
+    pointer-events:none;
+    z-index:1;
+}
+
+.hero-slide{
+    min-height:560px;
+    display:flex;
+    align-items:center;
+    color:#fff;
+    padding:48px 5%;
+    position:relative;
+    z-index:2;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(245,183,73,.15);
+    border:1px solid rgba(245,183,73,.42);
+    color:var(--gold-light);
+    padding:6px 15px;
+    border-radius:30px;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.hero-content h2{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(26px, 3vw, 34px);
+    color:#f3d8be;
+    margin-bottom:0;
+}
+
+.hero-content h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    color:var(--gold);
+    font-size:clamp(46px, 6vw, 74px);
+    margin:2px 0 8px;
+    line-height:1.02;
+    text-shadow:0 8px 28px rgba(0,0,0,.45);
+}
+
+.hero-content .script-tagline{
+    font-family:'Great Vibes',cursive;
+    font-size:31px;
+    color:var(--gold-light);
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:#efe1d4;
+    max-width:540px;
+    margin-bottom:20px;
+}
+
+.carousel-item .anim-1,
+.carousel-item .anim-2,
+.carousel-item .anim-3,
+.carousel-item .anim-4,
+.carousel-item .hero-frame-wrap{
+    opacity:0;
+    transform:translate3d(0, 28px, 0);
+    will-change:opacity, transform;
+}
+
+.carousel-item.active .anim-1{
+    animation:smoothRise 0.85s var(--ease-smooth) 0.05s forwards;
+}
+.carousel-item.active .anim-2{
+    animation:smoothRise 0.9s var(--ease-smooth) 0.16s forwards;
+}
+.carousel-item.active .anim-3{
+    animation:smoothRise 0.95s var(--ease-smooth) 0.27s forwards;
+}
+.carousel-item.active .anim-4{
+    animation:smoothRise 1s var(--ease-smooth) 0.38s forwards;
+}
+.carousel-item.active .hero-frame-wrap{
+    animation:smoothFrameIn 1.05s var(--ease-smooth) 0.15s forwards;
+}
+
+@keyframes smoothRise{
+    0%{opacity:0; transform:translate3d(0, 28px, 0);}
+    100%{opacity:1; transform:translate3d(0, 0, 0);}
+}
+
+@keyframes smoothFrameIn{
+    0%{opacity:0; transform:translate3d(0, 24px, 0) scale3d(0.95, 0.95, 1);}
+    100%{opacity:1; transform:translate3d(0, 0, 0) scale3d(1, 1, 1);}
+}
+
+.hero-frame-wrap{
+    position:relative;
+    width:100%;
+    max-width:580px;
+    margin:0 auto;
+    transition:transform 0.25s var(--ease-smooth);
+}
+
+.hero-frame-wrap::before{
+    content:'';
+    position:absolute;
+    inset:-10px;
+    border-radius:26px;
+    border:1.5px dashed rgba(245,183,73,.42);
+    pointer-events:none;
+    z-index:2;
+}
+
+.hero-img-box{
+    width:100%;
+    aspect-ratio:16 / 11;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 3px rgba(245,183,73,.45);
+    background:#2a170e;
+    position:relative;
+}
+
+.hero-img-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    transform:scale3d(1, 1, 1);
+    transition:transform 6s linear;
+    will-change:transform;
+}
+
+.carousel-item.active .hero-img-box img{
+    transform:scale3d(1.07, 1.07, 1);
+}
+
+.hero-float-badge{
+    position:absolute;
+    bottom:16px;
+    left:16px;
+    z-index:3;
+    background:rgba(20,13,10,.88);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--gold);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:14px;
+    font-size:12.5px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 8px 20px rgba(0,0,0,.38);
+}
+
+.hero-float-badge i{
+    color:var(--gold);
+    font-size:16px;
+}
+
+.carousel-indicators{
+    z-index:4;
+    margin-bottom:14px;
+}
+
+.carousel-indicators [data-bs-target]{
+    width:26px;
+    height:4px;
+    border-radius:4px;
+    background-color:var(--gold);
+    transition:width 0.4s var(--ease-smooth);
+}
+
+.carousel-indicators .active{
+    width:42px;
+}
+
+/* =========================================================
+   LUXURY SCROLLING MARQUEE
+   ========================================================= */
+.luxury-marquee{
+    background:var(--brown-mid);
+    color:var(--gold-light);
+    padding:12px 0;
+    overflow:hidden;
+    border-top:1px solid rgba(245,183,73,.25);
+    border-bottom:1px solid rgba(245,183,73,.25);
+}
+
+.marquee-track{
+    display:flex;
+    width:max-content;
+    animation:smoothMarquee 32s linear infinite;
+    will-change:transform;
+}
+
+.luxury-marquee:hover .marquee-track{
+    animation-play-state:paused;
+}
+
+.marquee-track span{
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.6px;
+    padding:0 28px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+}
+
+.marquee-track i{
+    color:var(--gold);
+    font-size:14px;
+}
+
+@keyframes smoothMarquee{
+    0%{transform:translate3d(0, 0, 0);}
+    100%{transform:translate3d(-50%, 0, 0);}
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.main-btn{
+    background:linear-gradient(135deg, var(--gold) 0%, #e49b24 100%);
+    color:var(--brown);
+    border:0;
+    padding:11px 26px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:13.5px;
+    box-shadow:0 6px 20px rgba(245,183,73,.3);
+    transition:transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), background 0.35s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    will-change:transform;
+    cursor:pointer;
+}
+
+.main-btn:hover{
+    background:#fff;
+    color:var(--brown);
+    transform:translate3d(0, -3px, 0);
+    box-shadow:0 12px 26px rgba(0,0,0,.2);
+}
+
+.dark-btn{
+    background:var(--brown);
+    color:#fff;
+    border:0;
+    padding:8px 18px;
+    border-radius:25px;
+    font-size:12.5px;
+    font-weight:600;
+    transition:transform 0.35s var(--ease-smooth), background-color 0.35s ease;
+    will-change:transform;
+    cursor:pointer;
+}
+
+.dark-btn:hover{
+    background:var(--accent);
+    color:#fff;
+    transform:translate3d(0, -2px, 0);
+}
+
+.olive-btn{
+    background:var(--olive);
+    color:#fffdf9;
+    border:0;
+    padding:8px 16px;
+    border-radius:25px;
+    font-size:12.5px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:transform 0.35s var(--ease-smooth), background-color 0.35s ease;
+    cursor:pointer;
+}
+
+.olive-btn:hover{
+    background:var(--olive-light);
+    color:#fff;
+    transform:translate3d(0, -2px, 0);
+}
+
+/* =========================================================
+   CARDS & FRAMES
+   ========================================================= */
+.category-card,
+.merch-card,
+.offer-card,
+.product-card,
+.info-box,
+.feedback-box,
+.doc-card,
+.chef-card,
+.builder-box{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(59,33,22,.06);
+    transition:transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), border-color 0.35s ease;
+    will-change:transform;
+}
+
+.category-card:hover,
+.merch-card:hover,
+.offer-card:hover,
+.product-card:hover,
+.chef-card:hover{
+    transform:translate3d(0, -7px, 0);
+    box-shadow:0 18px 36px rgba(59,33,22,.13);
+    border-color:var(--gold);
+}
+
+.category-card{
+    padding:12px;
+    text-align:center;
+    height:100%;
+}
+
+.category-card .img-wrap{
+    width:100%;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    border-radius:13px;
+}
+
+.category-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.65s var(--ease-smooth);
+    will-change:transform;
+}
+
+.category-card:hover img{
+    transform:scale3d(1.07, 1.07, 1);
+}
+
+.category-card h5{
+    font-family:'Cormorant Garamond',serif;
+    margin:12px 0 8px;
+    font-weight:700;
+    font-size:21px;
+}
+
+/* Inline Map Frame Above Peaks */
+.inline-map-panel{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 14px 34px rgba(38,22,15,.1);
+    margin-bottom:32px;
+}
+
+.inline-map-header{
+    background:linear-gradient(135deg, var(--brown) 0%, #1a0f0a 100%);
+    color:#fffdf9;
+    padding:16px 22px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid rgba(245,183,73,.25);
+}
+
+.inline-map-canvas{
+    position:relative;
+    width:100%;
+    height:340px;
+    background:#1c1410;
+    overflow:hidden;
+}
+
+.inline-map-canvas iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+}
+
+.map-overlay-pill{
+    position:absolute;
+    z-index:3;
+    background:rgba(20,13,10,.9);
+    color:#fffdf9;
+    border:1px solid rgba(245,183,73,.45);
+    border-radius:12px;
+    padding:6px 12px;
+    font-size:12px;
+    font-weight:600;
+    pointer-events:none;
+}
+
+.filter-box{
+    background:linear-gradient(165deg, var(--brown) 0%, #1a0f0a 100%);
+    color:#fff;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 12px 30px rgba(38,22,15,.18);
+    position:sticky;
+    top:80px;
+}
+
+.filter-box h4{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--gold);
+    font-weight:700;
+    font-size:26px;
+}
+
+.filter-box label{
+    margin-top:14px;
+    font-weight:600;
+    font-size:13px;
+    color:var(--gold-light);
+}
+
+.product-card{
+    height:100%;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.product-card.active-peak-card{
+    border:2px solid var(--olive);
+    box-shadow:0 14px 32px rgba(59,82,56,.22);
+}
+
+.product-img-wrap{
+    width:100%;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+}
+
+.product-img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.65s var(--ease-smooth);
+    will-change:transform;
+}
+
+.product-card:hover .product-img-wrap img{
+    transform:scale3d(1.07, 1.07, 1);
+}
+
+.category-pill{
+    position:absolute;
+    top:11px;
+    left:11px;
+    background:rgba(38,22,15,.88);
+    color:var(--gold-light);
+    font-size:11px;
+    font-weight:600;
+    padding:4px 11px;
+    border-radius:20px;
+    backdrop-filter:blur(4px);
+}
+
+.product-info{
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    flex-grow:1;
+}
+
+.product-info h5{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:21px;
+    cursor:pointer;
+    margin-bottom:5px;
+    transition:color 0.25s ease;
+}
+
+.product-info h5:hover{
+    color:var(--accent);
+}
+
+.price{
+    color:var(--olive);
+    font-size:18px;
+    font-weight:800;
+}
+
+.product-btn{
+    background:var(--brown);
+    color:#fff;
+    border:0;
+    border-radius:24px;
+    padding:9px 14px;
+    width:100%;
+    font-weight:600;
+    font-size:13px;
+    margin-top:auto;
+    transition:background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-smooth);
+    cursor:pointer;
+}
+
+.product-btn:hover{
+    background:var(--gold);
+    color:var(--brown);
+}
+
+.builder-box{
+    padding:32px;
+    background:linear-gradient(145deg, #fffdf9 0%, #f9efe3 100%);
+}
+
+.builder-preview{
+    width:100%;
+    aspect-ratio:4 / 3;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 14px 30px rgba(38,22,15,.15);
+}
+
+.builder-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.6s var(--ease-smooth);
+}
+
+.builder-tag{
+    position:absolute;
+    top:14px;
+    right:14px;
+    background:var(--brown);
+    color:var(--gold);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.option-pill{
+    border:1.5px solid var(--border);
+    background:#fff;
+    color:var(--brown);
+    padding:8px 14px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.25s var(--ease-smooth);
+}
+
+.option-pill:hover{
+    border-color:var(--accent);
+}
+
+.option-pill.selected{
+    background:var(--brown);
+    color:var(--gold);
+    border-color:var(--brown);
+    box-shadow:0 4px 12px rgba(38,22,15,.2);
+}
+
+.chef-card{
+    overflow:hidden;
+    text-align:center;
+    height:100%;
+}
+
+.chef-img-wrap{
+    width:100%;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+}
+
+.chef-img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.65s var(--ease-smooth);
+}
+
+.chef-card:hover .chef-img-wrap img{
+    transform:scale3d(1.06, 1.06, 1);
+}
+
+.chef-card h5{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:24px;
+    margin-bottom:2px;
+}
+
+.merch-card{
+    padding:14px;
+    text-align:center;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+.merch-img-wrap{
+    width:100%;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    border-radius:13px;
+}
+
+.merch-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.6s var(--ease-smooth);
+}
+
+.merch-card:hover img{
+    transform:scale3d(1.06, 1.06, 1);
+}
+
+.offer-card{
+    overflow:hidden;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+.offer-img-wrap{
+    width:100%;
+    aspect-ratio:16 / 10;
+    overflow:hidden;
+}
+
+.offer-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.6s var(--ease-smooth);
+}
+
+.offer-card:hover img{
+    transform:scale3d(1.06, 1.06, 1);
+}
+
+.offer-content{
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    flex-grow:1;
+}
+
+.offer-content h5{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:24px;
+}
+
+.offer-content .main-btn{
+    margin-top:auto;
+    align-self:flex-start;
+}
+
+/* Alpine Media Gallery Cards with Explicit Visible Captions */
+.media-gallery-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(38,22,15,.08);
+    cursor:pointer;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), border-color 0.35s ease;
+}
+
+.media-gallery-card:hover{
+    transform:translate3d(0, -6px, 0);
+    box-shadow:0 16px 32px rgba(38,22,15,.14);
+    border-color:var(--gold);
+}
+
+.gallery-wrap{
+    width:100%;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    position:relative;
+}
+
+.gallery-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.65s var(--ease-smooth), filter 0.4s ease;
+    will-change:transform;
+}
+
+.media-gallery-card:hover .gallery-img{
+    transform:scale3d(1.08, 1.08, 1);
+    filter:brightness(.92);
+}
+
+.feedback-box,
+.info-box,
+.doc-card{
+    padding:26px;
+    height:100%;
+}
+
+.doc-card h4,
+.info-box h4,
+.feedback-box h5{
+    color:var(--brown);
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:26px;
+}
+
+.doc-card h4{
+    border-bottom:2px solid var(--gold);
+    padding-bottom:8px;
+    margin-bottom:16px;
+}
+
+.about-img-box{
+    width:100%;
+    aspect-ratio:4 / 3;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 16px 34px rgba(38,22,15,.15);
+    border:2px solid var(--border);
+}
+
+.about-img-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.stars{
+    color:#efa900;
+    font-size:19px;
+}
+
+.rating-input{
+    font-size:28px;
+    color:#d4bba9;
+    cursor:pointer;
+    user-select:none;
+}
+
+.rating-input .selected{color:#efa900;}
+
+.contact-line{
+    margin:13px 0;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    font-size:14px;
+}
+
+.contact-line i{
+    color:var(--accent);
+    font-size:19px;
+}
+
+.contact-link{
+    color:var(--brown);
+    font-weight:600;
+}
+
+.contact-link:hover{color:var(--accent);}
+
+.accordion-button{
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--brown);
+    background:var(--cream);
+}
+
+.accordion-button:not(.collapsed){
+    background:var(--gold-light);
+    color:var(--brown);
+    box-shadow:none;
+}
+
+.sitemap-list a{
+    color:var(--brown);
+    font-weight:600;
+    font-size:14px;
+    display:inline-block;
+    padding:4px 0;
+    transition:transform 0.25s var(--ease-smooth), color 0.25s ease;
+}
+
+.sitemap-list a:hover{
+    color:var(--accent);
+    transform:translate3d(5px, 0, 0);
+}
+
+footer{
+    background:var(--dark);
+    color:#f3e5d8;
+    padding:44px 4%;
+}
+
+footer h5{
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
+    color:var(--gold);
+}
+
+footer a{color:#f5d6a0;}
+footer a:hover{color:var(--gold);}
+
+/* =========================================================
+   COMPACT FLOATING AI EXPEDITION AGENT WIDGET (POPUP BOX)
+   ========================================================= */
+.ai-launcher-btn{
+    position:fixed;
+    bottom:54px;
+    left:18px;
+    z-index:1040;
+    background:linear-gradient(135deg, var(--brown) 0%, #140d0a 100%);
+    color:var(--gold-light);
+    border:1.5px solid var(--gold);
+    border-radius:30px;
+    padding:10px 18px;
+    font-size:13px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 12px 28px rgba(20,13,10,.38);
+    transition:transform 0.35s var(--ease-smooth), background 0.3s ease;
+    cursor:pointer;
+}
+
+.ai-launcher-btn:hover{
+    background:var(--gold);
+    color:var(--brown);
+    transform:translate3d(0, -3px, 0);
+}
+
+.ai-compact-box{
+    position:fixed;
+    bottom:106px;
+    left:18px;
+    width:calc(100vw - 36px);
+    max-width:390px;
+    max-height:510px;
+    z-index:1045;
+    background:var(--white);
+    border:1.5px solid var(--gold);
+    border-radius:20px;
+    box-shadow:0 22px 48px rgba(20,13,10,.42);
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    transform-origin:bottom left;
+    animation:popWidgetIn 0.32s var(--ease-smooth) forwards;
+}
+
+.ai-compact-box.open{
+    display:flex;
+}
+
+@keyframes popWidgetIn{
+    0%{opacity:0; transform:translate3d(0, 14px, 0) scale(0.95);}
+    100%{opacity:1; transform:translate3d(0, 0, 0) scale(1);}
+}
+
+.ai-box-header{
+    background:linear-gradient(135deg, var(--brown) 0%, #140d0a 100%);
+    color:#fffdf9;
+    padding:12px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border-bottom:1px solid rgba(245,183,73,.28);
+}
+
+.ai-chat-stream{
+    padding:12px;
+    overflow-y:auto;
+    max-height:245px;
+    background:var(--cream);
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.ai-msg-bubble{
+    border-radius:14px;
+    padding:9px 12px;
+    font-size:12.5px;
+    line-height:1.55;
+    word-break:break-word;
+}
+
+.ai-msg-user{
+    background:var(--brown);
+    color:#fffdf9;
+    align-self:flex-end;
+    max-width:86%;
+}
+
+.ai-msg-bot{
+    background:var(--white);
+    color:var(--brown);
+    border:1px solid var(--border);
+    align-self:flex-start;
+    max-width:94%;
+}
+
+.speaking-pulse{
+    animation:pulseVoice 1.4s infinite;
+}
+
+@keyframes pulseVoice{
+    0%{box-shadow:0 0 0 0 rgba(245,183,73,.65);}
+    70%{box-shadow:0 0 0 10px rgba(245,183,73,0);}
+    100%{box-shadow:0 0 0 0 rgba(245,183,73,0);}
+}
+
+/* BOTTOM TICKER (PAUSES ON HOVER) */
+.ticker{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:1030;
+    background:#140d0a;
+    color:#fff;
+    padding:8px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:2px solid var(--gold);
+}
+
+.ticker-text{
+    display:inline-block;
+    padding-left:100%;
+    animation:moveTicker 34s linear infinite;
+    font-weight:500;
+    font-size:12.5px;
+    will-change:transform;
+}
+
+.ticker:hover .ticker-text{
+    animation-play-state:paused;
+}
+
+@keyframes moveTicker{
+    0%{transform:translate3d(0, 0, 0);}
+    100%{transform:translate3d(-100%, 0, 0);}
+}
+
+.modal-content{
+    border-radius:18px;
+    overflow:hidden;
+    border:0;
+}
+
+.modal-header{
+    background:var(--brown);
+    color:#fff;
+}
+
+.modal-header .modal-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    font-weight:700;
+}
+
+.modal-header .btn-close{filter:invert(1);}
+
+.modal-product-img{
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.cart-item{
+    border-bottom:1px solid #eee;
+    padding:10px 0;
+}
+
+.social-icons a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    margin:4px;
+    transition:all 0.3s var(--ease-smooth);
+}
+
+.social-icons a:hover{
+    background:var(--gold);
+    color:var(--brown);
+    transform:translate3d(0, -3px, 0);
+}
+
+@media(max-width:991px){
+    .hero-slide{min-height:auto; padding:36px 4% 46px;}
+    .hero-frame-wrap{margin-top:26px;}
+    .filter-box{position:static;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+<div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <i class="bi bi-compass-fill"></i>
+        <span>IFMGA Expedition Base &bull; Everest, K2 &amp; Location Rampur</span>
+        <span class="mx-2 opacity-50">|</span>
+        <i class="bi bi-clock"></i>
+        <span id="topbarClock"></span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <span>Active Climbers Online: <strong id="visitorCount" class="text-warning">1,482</strong></span>
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=100&q=80"
+             alt="Alpine Ascents Emblem"
+             onerror="this.src='https://placehold.co/44x44/26160f/f5b749?text=AA'"
+             width="22" height="22"
+             class="rounded-circle object-fit-cover border border-warning">
+    </div>
+</div>
+</div>
+
+<!-- NAVBAR WITH AUTO-SLIDING ACTIVE ICON PILL -->
+<nav class="navbar navbar-expand-xl navbar-dark">
+<div class="container-fluid gap-2">
+
+<a href="#home" class="brand">
+    <span class="brand-main"><i class="bi bi-triangle-fill"></i> Alpine Ascents</span>
+    <small>Expedition &amp; Alpine Portal</small>
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<div class="nav-scroll-wrap mx-auto" id="navScrollWrap">
+    <div id="navSliderPill"></div>
+    <ul class="navbar-nav align-items-xl-center" id="mainNavList">
+        <li class="nav-item"><a class="nav-link active" href="#home"><i class="bi bi-house-door-fill"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories"><i class="bi bi-grid-fill"></i> Disciplines</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products"><i class="bi bi-geo-alt-fill"></i> Map &amp; 49 Peaks</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cake-builder"><i class="bi bi-sliders"></i> Expedition Plan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#chefs"><i class="bi bi-trophy-fill"></i> World Records</a></li>
+        <li class="nav-item"><a class="nav-link" href="#merchandise"><i class="bi bi-backpack-fill"></i> Alpine Gear</a></li>
+        <li class="nav-item"><a class="nav-link" href="#offers"><i class="bi bi-cpu-fill"></i> Developments</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery"><i class="bi bi-images"></i> Alpine Media</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reserve"><i class="bi bi-journal-text"></i> Journal (जर्न)</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-shield-check"></i> Guidelines</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-broadcast"></i> Dispatch</a></li>
+    </ul>
+</div>
+
+<div class="d-flex flex-wrap align-items-center gap-2 ms-xl-2 mt-2 mt-xl-0">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search peaks..." oninput="applyFilters()">
+        <button type="button" onclick="applyFilters()" aria-label="Search"><i class="bi bi-search"></i></button>
+    </div>
+
+    <button type="button" class="ai-nav-pill" onclick="toggleAiAgentBox(true)">
+        <i class="bi bi-mic-fill"></i>
+        <span>AI Agent</span>
+    </button>
+
+    <button type="button" class="cart-btn" data-bs-toggle="modal" data-bs-target="#cartModal">
+        <i class="bi bi-backpack2-fill"></i>
+        <span id="kitCount">0</span>
+    </button>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- FLOATING RIGHT-SIDE ICON DOCK THAT SLIDES AUTOMATICALLY ON SCROLL -->
+<div class="side-icon-dock" id="sideDock" aria-label="Quick Section Navigation">
+    <div id="sideDockSlider"></div>
+    <a href="#home" class="dock-item active" data-label="Home"><i class="bi bi-house-door-fill"></i></a>
+    <a href="#categories" class="dock-item" data-label="Disciplines"><i class="bi bi-grid-fill"></i></a>
+    <a href="#products" class="dock-item" data-label="Map & 49 Peaks"><i class="bi bi-geo-alt-fill"></i></a>
+    <a href="#cake-builder" class="dock-item" data-label="Expedition Plan"><i class="bi bi-sliders"></i></a>
+    <a href="#chefs" class="dock-item" data-label="World Records"><i class="bi bi-trophy-fill"></i></a>
+    <a href="#merchandise" class="dock-item" data-label="Alpine Gear"><i class="bi bi-backpack-fill"></i></a>
+    <a href="#offers" class="dock-item" data-label="Developments"><i class="bi bi-cpu-fill"></i></a>
+    <a href="#gallery" class="dock-item" data-label="Alpine Media"><i class="bi bi-images"></i></a>
+    <a href="#reserve" class="dock-item" data-label="Journal & API"><i class="bi bi-journal-text"></i></a>
+    <a href="#about" class="dock-item" data-label="Guidelines"><i class="bi bi-shield-check"></i></a>
+    <a href="#contact" class="dock-item" data-label="Dispatch"><i class="bi bi-broadcast"></i></a>
+</div>
+
+<!-- HERO CAROUSEL -->
+<section class="hero-carousel" id="home">
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4800" data-bs-pause="false">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-item active">
+                <div class="hero-slide">
+                    <div class="container-fluid">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge anim-1"><i class="bi bi-stars"></i> International Guiding Standards &bull; Est. 1906</span>
+                                <h2 class="anim-1">Conquer The</h2>
+                                <h1 class="anim-2">Highest Peaks</h1>
+                                <div class="script-tagline anim-2">Where courage meets high-altitude precision.</div>
+                                <p class="anim-3">Combining IFMGA-certified alpine guides, inline GeoLocation telemetry across 49 global peaks starting with Mount Everest (8,848.86m), and our voice-enabled AI Expedition Engineer.</p>
+                                <div class="d-flex flex-wrap gap-3 anim-4">
+                                    <a href="#products" class="main-btn">Explore Map &amp; 49 Peaks <i class="bi bi-arrow-right"></i></a>
+                                    <button type="button" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold" onclick="toggleAiAgentBox(true)">Talk to AI Engineer</button>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="hero-frame-wrap tilt-card">
+                                    <div class="hero-img-box">
+                                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Mount Everest South Col Summit Ridge" onerror="this.src='https://placehold.co/900x600/26160f/f5b749?text=MOUNT+EVEREST+8,848.86m'">
+                                    </div>
+                                    <div class="hero-float-badge">
+                                        <i class="bi bi-award-fill"></i>
+                                        <span>#1 Summit: Mount Everest (8,848.86m)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-item">
+                <div class="hero-slide">
+                    <div class="container-fluid">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge anim-1"><i class="bi bi-compass"></i> Karakoram &amp; Himalaya</span>
+                                <h2 class="anim-1">Savage &amp; Iconic</h2>
+                                <h1 class="anim-2">K2 Chhogori</h1>
+                                <div class="script-tagline anim-2">8,611 meters of steep granite and ice.</div>
+                                <p class="anim-3">Navigate the Abruzzi Spur, Baltoro Glacier, and winter high-altitude ascents with live inline mapping, YouTube route footage, and acclimatization protocols.</p>
+                                <div class="anim-4">
+                                    <button type="button" class="main-btn" onclick="selectPeakById('k2')">Inspect K2 on Map <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="hero-frame-wrap tilt-card">
+                                    <div class="hero-img-box">
+                                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85" alt="K2 Karakoram Ridge" onerror="this.src='https://placehold.co/900x600/26160f/f5b749?text=K2+CHHOGORI+8,611m'">
+                                    </div>
+                                    <div class="hero-float-badge">
+                                        <i class="bi bi-snow2"></i>
+                                        <span>Karakoram Benchmark: 8,611m</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="carousel-item">
+                <div class="hero-slide">
+                    <div class="container-fluid">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge anim-1"><i class="bi bi-camera-reels"></i> Alpine Media &amp; Field Reels</span>
+                                <h2 class="anim-1">Watch &amp; Learn</h2>
+                                <h1 class="anim-2">Mountain Media</h1>
+                                <div class="script-tagline anim-2">Real expeditions, glacier drills &amp; summit ridges.</div>
+                                <p class="anim-3">Stream embedded mountain climbing YouTube videos, inspect high-resolution expedition cards, and review Location Rampur and Himalayan valley trails.</p>
+                                <div class="anim-4">
+                                    <a href="#gallery" class="main-btn">Open Alpine Media <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="hero-frame-wrap tilt-card">
+                                    <div class="hero-img-box">
+                                        <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1200&q=85" alt="Alpine Ridge Ascent" onerror="this.src='https://placehold.co/900x600/26160f/f5b749?text=ALPINE+MEDIA+GALLERY'">
+                                    </div>
+                                    <div class="hero-float-badge">
+                                        <i class="bi bi-play-circle-fill"></i>
+                                        <span>Live YouTube Mountain Footage</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="carousel-item">
+                <div class="hero-slide">
+                    <div class="container-fluid">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge anim-1"><i class="bi bi-soundwave"></i> Google Gemini + Voice AI</span>
+                                <h2 class="anim-1">Interactive Voice</h2>
+                                <h1 class="anim-2">AI Engineer</h1>
+                                <div class="script-tagline anim-2">Ask anything—expedition or general knowledge.</div>
+                                <p class="anim-3">Open the compact AI Expedition Agent box anywhere on the page, type your question, and tap Voice (بولیں) to hear spoken answers powered by Google Gemini.</p>
+                                <div class="anim-4">
+                                    <button type="button" class="main-btn" onclick="toggleAiAgentBox(true)">Launch AI Agent Box <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="hero-frame-wrap tilt-card">
+                                    <div class="hero-img-box">
+                                        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=85" alt="High Camp Weather Watch" onerror="this.src='https://placehold.co/900x600/26160f/f5b749?text=AI+EXPEDITION+ENGINEER'">
+                                    </div>
+                                    <div class="hero-float-badge">
+                                        <i class="bi bi-mic-fill"></i>
+                                        <span>Voice Output + Gemini API Synced</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+
+    </div>
+</section>
+
+<!-- LUXURY SCROLLING MARQUEE -->
+<div class="luxury-marquee">
+    <div class="marquee-track">
+        <span><i class="bi bi-stars"></i> Mount Everest #1 Highest Peak (8,848.86m)</span>
+        <span><i class="bi bi-stars"></i> K2 Chhogori Karakoram Benchmark (8,611m)</span>
+        <span><i class="bi bi-stars"></i> 49 Global Peaks &amp; Location Rampur Inline Map</span>
+        <span><i class="bi bi-stars"></i> IFMGA &amp; UIAA High-Altitude Safety Standards</span>
+        <span><i class="bi bi-stars"></i> Voice-Enabled Google Gemini AI Expedition Engineer</span>
+        <span><i class="bi bi-stars"></i> Mount Everest #1 Highest Peak (8,848.86m)</span>
+        <span><i class="bi bi-stars"></i> K2 Chhogori Karakoram Benchmark (8,611m)</span>
+        <span><i class="bi bi-stars"></i> 49 Global Peaks &amp; Location Rampur Inline Map</span>
+        <span><i class="bi bi-stars"></i> IFMGA &amp; UIAA High-Altitude Safety Standards</span>
+        <span><i class="bi bi-stars"></i> Voice-Enabled Google Gemini AI Expedition Engineer</span>
+    </div>
+</div>
+
+<!-- MOUNTAINEERING GUIDE & DISCIPLINES -->
+<section id="categories" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Core Alpine Curriculum</span>
+<h2 class="section-title">Mountaineering <span>Disciplines</span></h2>
+<div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Alpine History">
+            </div>
+            <h5>Alpine History</h5>
+            <button type="button" class="dark-btn" onclick="openGuideDetail('Alpine History (1786–Present)','From the 1786 first ascent of Mont Blanc and 1865 Matterhorn climb to the 1953 Everest and 1954 K2 summits, mountaineering evolved into modern ethical alpinism.')">Explore</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80" alt="Climbing Styles">
+            </div>
+            <h5>Climbing Styles</h5>
+            <button type="button" class="dark-btn" onclick="openGuideDetail('Alpine Style vs. Siege Expedition','Alpine style emphasizes fast, lightweight single-push ascents, while siege style establishes progressive high camps and fixed lines on 8,000m giants.')">Explore</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=600&q=80" alt="Ice Techniques">
+            </div>
+            <h5>Ice Techniques</h5>
+            <button type="button" class="dark-btn" onclick="openGuideDetail('Crampon, Ice Axe & Rope Rescue','Master French flat-footing, front-pointing on steep ice, self-arrest reflexes, snow-anchor building, and 3:1 Z-pulley crevasse rescue.')">Explore</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" alt="High Sheltering">
+            </div>
+            <h5>High Sheltering</h5>
+            <button type="button" class="dark-btn" onclick="openGuideDetail('4-Season Tents & Snow Caves','Reinforced geodesic tents anchored with snow walls and emergency quinzhees protect teams against katabatic winds and -35°C windchill.')">Explore</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=600&q=80" alt="Hazard Safety">
+            </div>
+            <h5>Hazard Safety</h5>
+            <button type="button" class="dark-btn" onclick="openGuideDetail('HAPE, HACE & Avalanche Mitigation','Follow Climb High, Sleep Low acclimatization, monitor resting SpO2 and ataxia, and carry avalanche transceiver, probe, and shovel.')">Explore</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="category-card">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80" alt="Rampur Trails">
+            </div>
+            <h5>Rampur Trails</h5>
+            <button type="button" class="dark-btn" onclick="selectPeakById('rampur-hub')">Explore</button>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- INLINE MAP ABOVE + 49 PEAKS & EXPEDITION LOCATIONS (MOUNT EVEREST #1) -->
+<section id="products" class="bg-cream-alt reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Inline GeoLocation &bull; Mount Everest (#1) + 48 More Peaks</span>
+<h2 class="section-title">Mountain Map &amp; <span>49 Peak Locations</span></h2>
+
+<!-- INLINE INTERACTIVE MAP POSITIONED DIRECTLY ABOVE THE PEAKS DIRECTORY -->
+<div class="inline-map-panel">
+    <div class="inline-map-header">
+        <div>
+            <div class="small text-warning fw-bold text-uppercase" style="letter-spacing:1.4px;">Inline Mountain Location Viewer (Map Above Peaks)</div>
+            <h4 class="mb-0" id="activeHubTitle" style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:25px;">#1 Mount Everest (Sagarmatha) — Karakoram &amp; Himalaya</h4>
+            <small id="activeHubCoords" class="text-light opacity-75">27.9881° N, 86.9250° E &bull; Elevation: 8,848.86m (Highest Mountain on Earth)</small>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="dark-btn border border-warning" onclick="adjustMapZoom(0.2)" aria-label="Zoom In">+</button>
+            <button type="button" class="dark-btn border border-warning" onclick="adjustMapZoom(-0.2)" aria-label="Zoom Out">-</button>
+            <a id="catMountainYoutubeLink" href="https://www.youtube.com/results?search_query=Mount+Everest+and+K2+mountain+location+cat+climb" target="_blank" rel="noopener noreferrer" class="main-btn py-2 px-3">
+                <i class="bi bi-youtube"></i> کیٹ والا پہاڑ (YouTube)
+            </a>
+            <a id="inlineHubYoutubeBtn" href="https://www.youtube.com/results?search_query=Mount+Everest+summit+expedition" target="_blank" rel="noopener noreferrer" class="olive-btn">
+                <i class="bi bi-play-circle-fill"></i> Peak YouTube
+            </a>
+            <button type="button" class="olive-btn" onclick="locateUserGps()">
+                <i class="bi bi-crosshair"></i> My Live GPS
+            </button>
+        </div>
+    </div>
+
+    <div class="inline-map-canvas">
+        <iframe
+            id="inlineLocationMapFrame"
+            title="Inline Mountain Location Map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=86.7650%2C27.8601%2C87.0850%2C28.1161&amp;layer=mapnik&amp;marker=27.9881%2C86.9250"
+            loading="lazy"
+        ></iframe>
+        <div class="map-overlay-pill" style="top:12px; left:12px;">
+            <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+            <span id="mapPinName">#1 Mount Everest (8,848.86m)</span>
+        </div>
+        <div class="map-overlay-pill" style="bottom:12px; right:12px;">
+            <span id="mapZoomLabel">ZOOM 1.0x</span>
+        </div>
+    </div>
+
+    <div class="p-3 px-4 bg-white border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p id="activeHubStory" class="small text-muted mb-0">
+            World's highest mountain (#1 on Earth) straddling Nepal and Tibet, requiring phased acclimatization rotations and strict turnaround discipline.
+        </p>
+        <a id="openGoogleMapsLink" href="https://www.google.com/maps/search/?api=1&query=27.9881,86.925" target="_blank" rel="noopener noreferrer" class="small fw-bold text-decoration-underline" style="color:var(--olive);">
+            Open Full Coordinates &rarr;
+        </a>
+    </div>
+</div>
+
+<!-- SIDEBAR FILTER + 49 PEAKS GRID -->
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="filter-box">
+            <h4><i class="bi bi-sliders2"></i> Filter 49 Peaks</h4>
+
+            <label class="form-label" for="categoryFilter">Mountain Region</label>
+            <select class="form-select" id="categoryFilter" onchange="applyFilters()">
+                <option value="All">All Regions (49 Peaks)</option>
+                <option value="Karakoram & Himalaya">Karakoram &amp; Himalaya</option>
+                <option value="Alps & Europe">Alps &amp; Europe</option>
+                <option value="Americas">Americas</option>
+                <option value="Africa & Oceania">Africa &amp; Oceania</option>
+            </select>
+
+            <label class="form-label" for="priceFilter">Elevation Tier</label>
+            <select class="form-select" id="priceFilter" onchange="applyFilters()">
+                <option value="all">All Elevations</option>
+                <option value="high">8,000m+ Giants (14 Peaks)</option>
+                <option value="medium">5,000m – 7,999m</option>
+                <option value="low">Under 5,000m (Incl. Rampur)</option>
+            </select>
+
+            <button type="button" class="main-btn w-100 justify-content-center mt-3" onclick="applyFilters()">Apply Filter</button>
+            <button type="button" class="btn btn-outline-light btn-sm w-100 mt-2 rounded-pill" onclick="resetFilters()">Reset All (49)</button>
+
+            <p class="mt-3 mb-0 small text-light opacity-75">
+                Showing: <strong id="resultCount" class="text-warning">49</strong> peaks &amp; hubs (Starts with <strong>Mount Everest #1</strong>, <strong>K2 #2</strong> &amp; includes <strong>Location Rampur</strong>).
+            </p>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        <div class="row g-3" id="productContainer" style="max-height:760px; overflow-y:auto; padding-right:4px;"></div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- INTERACTIVE EXPEDITION PLANNER & ACCLIMATIZATION CONFIGURATOR -->
+<section id="cake-builder" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Bespoke Route &amp; Altitude Planning</span>
+<h2 class="section-title">Design Your <span>Expedition Plan</span></h2>
+<div class="builder-box">
+<div class="row g-4 align-items-center">
+    <div class="col-lg-5">
+        <div class="builder-preview">
+            <span class="builder-tag" id="builderSummaryTag">8,000m+ Giant &bull; Mount Everest</span>
+            <img id="builderImg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Expedition Route Preview">
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <h4 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:28px;">Tailored Acclimatization &amp; Guide Package</h4>
+        <p class="small text-muted mb-3">Select your target elevation tier, featured peak, and team callsign below. Add the expedition package to your Readiness Kit.</p>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold d-block">1. Choose Altitude Tier</label>
+            <div class="d-flex flex-wrap gap-2" id="sizeOptions">
+                <button type="button" class="option-pill selected" data-label="8,000m+ Giant" data-price="48">8,000m+ Giant (48 Days)</button>
+                <button type="button" class="option-pill" data-label="6,000m–7,999m Technical" data-price="24">6,000m–7,999m Technical (24 Days)</button>
+                <button type="button" class="option-pill" data-label="Alpine & Rampur Ridge" data-price="10">Alpine &amp; Rampur Ridge (10 Days)</button>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold d-block">2. Choose Primary Objective</label>
+            <div class="d-flex flex-wrap gap-2" id="flavorOptions">
+                <button type="button" class="option-pill selected" data-flavor="Mount Everest (8,848.86m)" data-img="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80">Mount Everest</button>
+                <button type="button" class="option-pill" data-flavor="K2 Chhogori (8,611m)" data-img="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80">K2 Chhogori</button>
+                <button type="button" class="option-pill" data-flavor="Location Rampur Ridge" data-img="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80">Location Rampur</button>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small fw-bold" for="cakeMessage">3. Expedition Team Callsign / Note (Optional)</label>
+            <input type="text" class="form-control form-control-sm" id="cakeMessage" placeholder="e.g. Summit Team Alpha — Spring Window">
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2 border-top">
+            <div>
+                <span class="small text-muted d-block">Acclimatization Schedule:</span>
+                <span class="price fs-3" id="builderTotal">48 Days Rotation</span>
+            </div>
+            <button type="button" class="main-btn" onclick="addCustomPlanToKit()">
+                <i class="bi bi-backpack2-fill"></i> Add Plan To Readiness Kit
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MOUNTAINEERING WORLD RECORDS (6 MILESTONE RECORDS) -->
+<section id="chefs" class="bg-cream-alt reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Alpine &amp; Himalayan Milestones</span>
+<h2 class="section-title">Mountaineering <span>World Records</span></h2>
+<div class="row g-4">
+    <div class="col-md-4 reveal reveal-delay-1">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Mount Everest First Ascent">
+            </div>
+            <div class="p-4">
+                <h5>Mount Everest (8,848.86m)</h5>
+                <span class="badge bg-warning text-dark mb-2">1953 &bull; First Confirmed Summit</span>
+                <p class="small text-muted mb-0">Edmund Hillary &amp; Tenzing Norgay achieved the first confirmed summit of Earth&apos;s highest mountain (#1 peak) via the South Col.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-2">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="K2 First Ascent">
+            </div>
+            <div class="p-4">
+                <h5>K2 — Chhogori (8,611m)</h5>
+                <span class="badge bg-warning text-dark mb-2">1954 &bull; Abruzzi Spur First Ascent</span>
+                <p class="small text-muted mb-0">Achille Compagnoni &amp; Lino Lacedelli completed the first ascent of the Savage Mountain in the Karakoram range.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-3">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=700&q=80" alt="All 14 Eight-Thousanders">
+            </div>
+            <div class="p-4">
+                <h5>All 14 Eight-Thousanders</h5>
+                <span class="badge bg-warning text-dark mb-2">1986 &bull; Oxygen-Free 14 Peaks</span>
+                <p class="small text-muted mb-0">Reinhold Messner became the first climber to summit all fourteen 8,000m+ peaks without supplemental bottled oxygen.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-1">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=700&q=80" alt="K2 Winter Ascent">
+            </div>
+            <div class="p-4">
+                <h5>K2 Historic Winter Ascent</h5>
+                <span class="badge bg-warning text-dark mb-2">2021 &bull; First Winter Summit</span>
+                <p class="small text-muted mb-0">Ten Nepali mountaineers united at the bottleneck to achieve the first-ever winter summit of K2 in sub-zero conditions.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-2">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="Everest Speed Record">
+            </div>
+            <div class="p-4">
+                <h5>Everest Base Camp Speed</h5>
+                <span class="badge bg-warning text-dark mb-2">2023 &bull; 8 Hours 31 Minutes</span>
+                <p class="small text-muted mb-0">Pasang Dawa Sherpa set an extraordinary high-altitude endurance benchmark ascending Everest from Base Camp.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-3">
+        <div class="chef-card">
+            <div class="chef-img-wrap">
+                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80" alt="Everest Oxygen Free 1978">
+            </div>
+            <div class="p-4">
+                <h5>Everest Without Oxygen</h5>
+                <span class="badge bg-warning text-dark mb-2">1978 &bull; Physiological Milestone</span>
+                <p class="small text-muted mb-0">Reinhold Messner &amp; Peter Habeler proved human physiology could reach 8,848.86m without supplemental oxygen tanks.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- ALPINE GEAR & TELEMETRY KITS -->
+<section id="merchandise" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Expedition Hardware</span>
+<h2 class="section-title">Alpine <span>Gear &amp; Telemetry</span></h2>
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <div class="merch-card">
+            <div class="merch-img-wrap">
+                <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=600&q=80" alt="12-Point Steel Crampons">
+            </div>
+            <h6 class="mt-3 fw-bold">12-Point Alpine Crampons</h6>
+            <p class="price mb-2">Grade UIAA</p>
+            <button type="button" class="dark-btn mt-auto" onclick="addToKit('12-Point Alpine Crampons','UIAA Ice Hardware','https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=600&q=80')">Add To Kit</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="merch-card">
+            <div class="merch-img-wrap">
+                <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80" alt="Multi-GNSS Altimeter">
+            </div>
+            <h6 class="mt-3 fw-bold">Multi-GNSS Baro Watch</h6>
+            <p class="price mb-2">Dual-Freq GPS</p>
+            <button type="button" class="dark-btn mt-auto" onclick="addToKit('Multi-GNSS Baro Watch','Satellite Telemetry','https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80')">Add To Kit</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="merch-card">
+            <div class="merch-img-wrap">
+                <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" alt="4-Season Geodesic Tent">
+            </div>
+            <h6 class="mt-3 fw-bold">4-Season Summit Shelter</h6>
+            <p class="price mb-2">-40°C Rated</p>
+            <button type="button" class="dark-btn mt-auto" onclick="addToKit('4-Season Summit Shelter','High-Camp Shelter','https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80')">Add To Kit</button>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="merch-card">
+            <div class="merch-img-wrap">
+                <img src="https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=600&q=80" alt="Glacier Rescue Pulley Set">
+            </div>
+            <h6 class="mt-3 fw-bold">Glacier Crevasse Kit</h6>
+            <p class="price mb-2">60m Dry Rope</p>
+            <button type="button" class="dark-btn mt-auto" onclick="addToKit('Glacier Crevasse Kit','60m Dry Rope & Pulleys','https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=600&q=80')">Add To Kit</button>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- LATEST DEVELOPMENTS IN MOUNTAINEERING -->
+<section id="offers" class="bg-cream-alt reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Field Innovations &amp; Gear Science</span>
+<h2 class="section-title">Latest <span>Developments</span></h2>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="offer-card">
+            <div class="offer-img-wrap">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Multi-GNSS Navigation">
+            </div>
+            <div class="offer-content">
+                <h5>Multi-GNSS &amp; Barometric Telemetry</h5>
+                <p class="small text-muted">Modern altimeter units pair multi-frequency satellite constellations with barometric pressure sensors for storm prediction.</p>
+                <button type="button" class="main-btn" onclick="openGuideDetail('Multi-GNSS & Barometric Navigation','Dual-band L1+L5 GNSS receivers reduce canyon and ridge multipath errors while barometric trend alerts warn teams of sudden pressure drops.')">Briefing Details &rarr;</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="offer-card">
+            <div class="offer-img-wrap">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="Ultra-Light Fabrics">
+            </div>
+            <div class="offer-content">
+                <h5>Ultra-Light Technical Membranes</h5>
+                <p class="small text-muted">High-modulus UHMWPE fibers and breathable waterproof shells cut expedition pack weight while resisting katabatic winds.</p>
+                <button type="button" class="main-btn" onclick="openGuideDetail('Ultra-Light Technical Materials','Next-generation Dyneema-reinforced shells and 900-fill hydrophobic down deliver extreme warmth-to-weight efficiency above 7,000m.')">Briefing Details &rarr;</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="offer-card">
+            <div class="offer-img-wrap">
+                <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=80" alt="Pulse Oximetry">
+            </div>
+            <div class="offer-content">
+                <h5>Pulse Oximetry &amp; Micro-Forecasts</h5>
+                <p class="small text-muted">Daily SpO2 tracking and high-resolution jet-stream wind models help expedition leaders time safe summit windows.</p>
+                <button type="button" class="main-btn" onclick="openGuideDetail('High-Altitude Medical & Weather Tech','Portable pulse oximeters and 3km-resolution alpine wind forecasts allow early intervention for altitude stress and jet-stream shifts.')">Briefing Details &rarr;</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- ALPINE MEDIA GALLERY (YOUTUBE MOUNTAIN VIDEOS + 8 LABELED PHOTO CARDS) -->
+<section id="gallery" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">YouTube Mountain Feeds &amp; Labeled Photo Gallery</span>
+<h2 class="section-title">Alpine <span>Media Gallery</span></h2>
+
+<!-- Embedded Playable Mountain YouTube Videos -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="doc-card p-3">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden mb-3">
+                <iframe src="https://www.youtube.com/embed/v2oObbP5W2A?rel=0" title="Mount Everest & High Peaks Expedition Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <span class="badge bg-warning text-dark mb-1">Alpine Media Video #1</span>
+                    <h5 class="mb-0" style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:22px;">High Peaks &amp; Alpine Ridge Ascent</h5>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=Mount+Everest+and+K2+mountain+climbing" target="_blank" rel="noopener noreferrer" class="olive-btn">More on YouTube</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="doc-card p-3">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden mb-3">
+                <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY?rel=0" title="Mountain Terrain & Glacier Briefing Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <span class="badge bg-warning text-dark mb-1">Alpine Media Video #2</span>
+                    <h5 class="mb-0" style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:22px;">Karakoram, Himalaya &amp; Rampur Trails</h5>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=Himalaya+Karakoram+mountain+expedition" target="_blank" rel="noopener noreferrer" class="olive-btn">Watch Channel</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 8 Explicit Labeled Alpine Media Photo Cards (Every card has visible title, badge & description) -->
+<div class="row g-3" id="alpineMediaCardsGrid">
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85','Alpine Media #1: Mount Everest (8,848.86m)')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Mount Everest">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #1 &bull; 8,848.86m</span>
+                <h6 class="fw-bold mb-1">Mount Everest Summit Ridge</h6>
+                <p class="small text-muted mb-0">World&apos;s highest peak (#1) South Col approach and high-altitude weather window.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85','Alpine Media #2: K2 Chhogori (8,611m)')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="K2 Chhogori">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #2 &bull; 8,611m</span>
+                <h6 class="fw-bold mb-1">K2 Abruzzi Spur &amp; Glacier</h6>
+                <p class="small text-muted mb-0">Karakoram technical pyramid rising above the Godwin-Austen Glacier.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1000&q=85','Alpine Media #3: Crampon & Ice Axe Craft')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=700&q=80" alt="Crampon Ice Craft">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #3 &bull; Technique</span>
+                <h6 class="fw-bold mb-1">Crampon &amp; Ice Axe Footwork</h6>
+                <p class="small text-muted mb-0">Front-pointing precision and self-arrest discipline on steep alpine ice.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=85','Alpine Media #4: Location Rampur Valley Ridge')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=80" alt="Location Rampur">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #4 &bull; Rampur</span>
+                <h6 class="fw-bold mb-1">Location Rampur Mountain Trail</h6>
+                <p class="small text-muted mb-0">Scenic forested slopes and ridgeline staging trails for alpine acclimatization.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=85','Alpine Media #5: High Camp & Weather Watch')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="High Camp">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #5 &bull; Basecamp</span>
+                <h6 class="fw-bold mb-1">High Camp &amp; Valley Reflection</h6>
+                <p class="small text-muted mb-0">Monitoring barometric forecasts and hydrating prior to pre-dawn summit push.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=1000&q=85','Alpine Media #6: Glacier Rope Team Traverse')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=700&q=80" alt="Rope Team">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #6 &bull; Rope Team</span>
+                <h6 class="fw-bold mb-1">Glacier Traverse &amp; Belay</h6>
+                <p class="small text-muted mb-0">Taut rope spacing and snow-anchor protection across crevassed icefields.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1000&q=85','Alpine Media #7: Alpenglow Granite Spires')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80" alt="Alpenglow">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #7 &bull; Alpenglow</span>
+                <h6 class="fw-bold mb-1">Dawn Light on High Spires</h6>
+                <p class="small text-muted mb-0">First sunrise illuminating steep rock buttresses and moraine ridges.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="media-gallery-card" onclick="openGallery('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85','Alpine Media #8: Sub-Zero Bivy & Storm Shelter')">
+            <div class="gallery-wrap">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80" alt="Sub-Zero Shelter">
+            </div>
+            <div class="p-3">
+                <span class="badge bg-warning text-dark mb-1">Alpine Media #8 &bull; Shelter</span>
+                <h6 class="fw-bold mb-1">Sub-Zero Camp &amp; Storm Prep</h6>
+                <p class="small text-muted mb-0">Four-season shelter setup and stove fuel prep at high-altitude bivouacs.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- EXPEDITION JOURNAL (जर्न) + HIDDEN GEMINI API KEY + TEAM LOGS -->
+<section id="reserve" class="bg-cream-alt reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Expedition Journal (जर्न) &bull; Hidden API Key &amp; Field Logs</span>
+<h2 class="section-title">Expedition Journal <span>&amp; API Key</span></h2>
+<div class="row g-4" id="feedback">
+
+    <!-- Column 1: Add New Journal Entry -->
+    <div class="col-lg-4">
+        <div class="feedback-box">
+            <h5><i class="bi bi-journal-plus text-warning me-1"></i> New Journal Entry (जर्न)</h5>
+            <p class="small text-muted">Record summit progress, Rampur trail notes, or altitude health logs.</p>
+            <form id="journalEntryForm">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold" for="journalPeakInput">Peak / Location</label>
+                    <input type="text" class="form-control form-control-sm" id="journalPeakInput" placeholder="e.g. Mount Everest, K2, Location Rampur" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold" for="journalElevInput">Elevation &amp; Weather</label>
+                    <input type="text" class="form-control form-control-sm" id="journalElevInput" placeholder="e.g. 5,364m • Clear Sky" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold" for="journalNoteInput">Journal Note (जर्न विवरण)</label>
+                    <textarea class="form-control form-control-sm" id="journalNoteInput" rows="3" placeholder="Write your expedition observation..." required></textarea>
+                </div>
+                <button type="submit" class="main-btn w-100 justify-content-center">Save Journal Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Column 2: Saved Journal Entries with Voice Readout -->
+    <div class="col-lg-4">
+        <div class="feedback-box">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">Expedition Journal Logs</h5>
+                <button type="button" class="olive-btn py-1 px-2" onclick="speakLatestJournal()">
+                    <i class="bi bi-volume-up-fill"></i> Voice (بولیں)
+                </button>
+            </div>
+            <div id="journalEntriesList" class="mt-2" style="max-height:270px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- Column 3: Hidden Gemini API Key Manager inside Journal -->
+    <div class="col-lg-4">
+        <div class="feedback-box">
+            <h5><i class="bi bi-shield-lock-fill text-warning me-1"></i> Journal Gemini API Key</h5>
+            <p class="small text-muted">Your API key is masked (hidden) for security and synced directly with the AI Expedition Agent.</p>
+
+            <label class="form-label small fw-semibold" for="journalApiKeyInput">Gemini API Key (Hidden)</label>
+            <div class="input-group input-group-sm mb-2">
+                <input
+                    type="password"
+                    class="form-control"
+                    id="journalApiKeyInput"
+                    value="AQ.Ab8RN6Kh8YA40Kop8gkMn1UxuFIsmD0tKSRJEUImTYXmtgyb4Q"
+                    placeholder="Hidden API Key"
+                    autocomplete="off"
+                >
+                <button class="btn btn-outline-secondary" type="button" id="toggleJournalKeyVisBtn" title="Show/Hide Key">
+                    <i class="bi bi-eye-slash-fill"></i>
+                </button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="dark-btn" id="journalSaveApiKeyBtn">Save &amp; Sync Key</button>
+                <button type="button" class="olive-btn" onclick="toggleAiAgentBox(true)">Open AI Agent</button>
+            </div>
+
+            <div id="journalApiStatusBox" class="p-2.5 rounded-3 small" style="background:var(--cream); border:1px solid var(--border); color:var(--olive); font-weight:600;">
+                Status: API key hidden &amp; synced with AI Expedition Engineer.
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- GENERAL MOUNTAINEERING GUIDELINES & READINESS CHECKLIST -->
+<section id="about" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Safety &amp; Ethics</span>
+<h2 class="section-title">Mountaineering <span>Guidelines</span></h2>
+<div class="row g-4 align-items-center">
+    <div class="col-md-5">
+        <div class="about-img-box">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="Alpine Ascents Safety Team">
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="info-box">
+            <h4>IFMGA High-Altitude Protocol &amp; Readiness</h4>
+            <p class="small text-muted lh-lg">Every Alpine Ascents team follows &ldquo;Climb High, Sleep Low&rdquo; acclimatization above 3,000m, enforces strict summit turnaround times, carries navigation and avalanche rescue gear, and practices Leave No Trace stewardship.</p>
+
+            <div class="mt-3 pt-2 border-top">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong class="small">Pre-Expedition Readiness Checklist</strong>
+                    <span class="badge bg-warning text-dark" id="checklistCounter">0 / 4 checked</span>
+                </div>
+                <div class="form-check small mb-1">
+                    <input class="form-check-input checklist-item" type="checkbox" id="chk1">
+                    <label class="form-check-label" for="chk1">Medical clearance &amp; phased acclimatization schedule verified</label>
+                </div>
+                <div class="form-check small mb-1">
+                    <input class="form-check-input checklist-item" type="checkbox" id="chk2">
+                    <label class="form-check-label" for="chk2">Crampons, ice axe, harness, helmet &amp; glacier rescue kit inspected</label>
+                </div>
+                <div class="form-check small mb-1">
+                    <input class="form-check-input checklist-item" type="checkbox" id="chk3">
+                    <label class="form-check-label" for="chk3">Multi-GNSS waypoints, offline topo maps &amp; satellite beacon tested</label>
+                </div>
+                <div class="form-check small">
+                    <input class="form-check-input checklist-item" type="checkbox" id="chk4">
+                    <label class="form-check-label" for="chk4">Team turnaround times &amp; HAPE/HACE emergency descent rules briefed</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-cream-alt reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Helpful Answers</span>
+<h2 class="section-title">Expedition <span>FAQs</span></h2>
+<div class="row justify-content-center">
+<div class="col-lg-9">
+<div class="accordion" id="faqAccordion">
+    <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                Which peak is listed #1 in the Mountain Locations directory?
+            </button>
+        </h2>
+        <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+                <strong>Mount Everest (8,848.86m)</strong>—the highest mountain in the world—is listed #1, followed by <strong>K2 (8,611m)</strong> and 47 additional global peaks and hubs including <strong>Location Rampur</strong>. Clicking any peak immediately updates the inline map right above the list.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                How does the AI Expedition Agent speak answers out loud?
+            </button>
+        </h2>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+                Click the <strong>AI Agent</strong> button to open the compact AI Expedition Agent box, type any question (both mountaineering and general topics like &ldquo;What is HTML?&rdquo;), and press <strong>Send</strong> or <strong>Voice (بولیں)</strong> to hear the reply spoken aloud.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                Is my Google Gemini API key kept hidden?
+            </button>
+        </h2>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+                Yes! Your Gemini API key is stored in a masked password field (`••••••`) inside both the Expedition Journal and the compact AI Agent settings drawer so it never appears in plain text on screen.
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DISPATCH CONTACT & SITE MAP -->
+<section id="contact" class="reveal">
+<div class="container-fluid px-4">
+<span class="section-eyebrow">Basecamp Communications</span>
+<h2 class="section-title">Expedition Dispatch &amp; <span>Site Map</span></h2>
+<div class="row g-4">
+
+    <div class="col-lg-5">
+        <div class="doc-card">
+            <h4>Global Expedition Dispatch</h4>
+            <div class="contact-line">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Sector #1: Everest South Col &bull; K2 Concordia &bull; Location Rampur</span>
+            </div>
+            <div class="contact-line">
+                <i class="bi bi-telephone-fill"></i>
+                <a class="contact-link" href="tel:+18005550199">Dispatch #00048292 &bull; 24/7 SatCom</a>
+            </div>
+            <div class="contact-line">
+                <i class="bi bi-envelope-fill"></i>
+                <a class="contact-link" href="mailto:dispatch@alpineascents.portal">dispatch@alpineascents.portal</a>
+            </div>
+            <div class="contact-line">
+                <i class="bi bi-clock-fill"></i>
+                <span>Telemetry &amp; Weather Updates: Live 24/7</span>
+            </div>
+            <div class="p-3 rounded-3 mt-3" style="background:var(--cream); border:1px solid var(--border);">
+                <div class="small fw-bold mb-1">Quick AI Voice Prompt</div>
+                <p class="small text-muted mb-2">Need instant route briefing or general technical answers?</p>
+                <button type="button" class="main-btn py-2 px-3" onclick="toggleAiAgentBox(true)">
+                    <i class="bi bi-mic-fill"></i> Open Compact AI Agent
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="doc-card">
+            <h4>Send Field Radio Message</h4>
+            <form id="contactForm">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold" for="cName">Climber / Team Name</label>
+                    <input type="text" class="form-control form-control-sm" id="cName" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold" for="cEmail">SatCom / Email</label>
+                    <input type="email" class="form-control form-control-sm" id="cEmail" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold" for="cMsg">Dispatch Message</label>
+                    <textarea class="form-control form-control-sm" id="cMsg" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="main-btn w-100 justify-content-center">Transmit Dispatch</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-3" id="sitemap">
+        <div class="doc-card">
+            <h4>Portal Site Map</h4>
+            <ul class="list-unstyled sitemap-list mb-0">
+                <li><a href="#home"><i class="bi bi-chevron-right text-warning"></i> Home Hero Showcase</a></li>
+                <li><a href="#categories"><i class="bi bi-chevron-right text-warning"></i> Mountaineering Disciplines</a></li>
+                <li><a href="#products"><i class="bi bi-chevron-right text-warning"></i> Inline Map &amp; 49 Peaks</a></li>
+                <li><a href="#cake-builder"><i class="bi bi-chevron-right text-warning"></i> Custom Expedition Plan</a></li>
+                <li><a href="#chefs"><i class="bi bi-chevron-right text-warning"></i> 6 World Records</a></li>
+                <li><a href="#merchandise"><i class="bi bi-chevron-right text-warning"></i> Alpine Gear &amp; Telemetry</a></li>
+                <li><a href="#offers"><i class="bi bi-chevron-right text-warning"></i> Latest Developments</a></li>
+                <li><a href="#gallery"><i class="bi bi-chevron-right text-warning"></i> Alpine Media &amp; YouTube</a></li>
+                <li><a href="#reserve"><i class="bi bi-chevron-right text-warning"></i> Journal (जर्न) &amp; API Key</a></li>
+                <li><a href="#about"><i class="bi bi-chevron-right text-warning"></i> Safety Guidelines</a></li>
+                <li><a href="#faq"><i class="bi bi-chevron-right text-warning"></i> Expedition FAQs</a></li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container-fluid text-center">
+    <h5>Alpine Ascents Mountaineering &amp; Expedition Portal</h5>
+    <p class="small opacity-75 mb-3">International IFMGA/UIAA guiding standards, live inline mountain telemetry, and voice-enabled AI assistance.</p>
+    <div class="social-icons mb-3">
+        <a href="#home" aria-label="Compass"><i class="bi bi-compass"></i></a>
+        <a href="#products" aria-label="Map"><i class="bi bi-geo-alt"></i></a>
+        <a href="#gallery" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="javascript:void(0)" onclick="toggleAiAgentBox(true)" aria-label="AI Voice"><i class="bi bi-mic"></i></a>
+    </div>
+    <p class="small mb-0 opacity-75">&copy; 2026 Alpine Ascents Expedition Portal. All Rights Reserved.</p>
+</div>
+</footer>
+
+<!-- COMPACT FLOATING AI EXPEDITION AGENT LAUNCHER & POPUP BOX -->
+<button type="button" class="ai-launcher-btn" id="aiLauncherBtn" onclick="toggleAiAgentBox()">
+    <i class="bi bi-mic-fill text-warning"></i>
+    <span>AI Agent (Voice)</span>
+</button>
+
+<div class="ai-compact-box" id="aiCompactBox" role="dialog" aria-label="Compact AI Expedition Agent">
+    <div class="ai-box-header">
+        <div>
+            <div class="fw-bold small d-flex align-items-center gap-1">
+                <i class="bi bi-stars text-warning"></i>
+                <span>AI Expedition Agent</span>
+            </div>
+            <div style="font-size:10.5px; color:var(--gold-light);">Gemini API (Hidden Key) + Voice (بولیں)</div>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+            <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" id="toggleAgentKeyRowBtn" title="API Key Settings">
+                <i class="bi bi-key-fill"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="stopAgentSpeech()" title="Stop Voice">
+                <i class="bi bi-volume-mute-fill"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-warning py-0 px-2 fw-bold" onclick="toggleAiAgentBox(false)" aria-label="Close AI Agent">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <!-- Collapsible Hidden API Key Row -->
+    <div id="agentKeyDrawer" class="p-2 px-3 bg-dark text-light border-bottom border-warning border-opacity-25" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <span style="font-size:10.5px; color:var(--gold-light);">Gemini API Key (Masked / Hidden)</span>
+            <span id="agentKeyModeTag" style="font-size:10px; color:#84a35d;">Active</span>
+        </div>
+        <div class="input-group input-group-sm">
+            <input
+                type="password"
+                id="geminiApiKeyInput"
+                class="form-control form-control-sm"
+                value="AQ.Ab8RN6Kh8YA40Kop8gkMn1UxuFIsmD0tKSRJEUImTYXmtgyb4Q"
+                placeholder="Hidden Gemini API Key"
+                autocomplete="off"
+            >
+            <button type="button" class="btn btn-warning btn-sm fw-bold" id="saveAgentKeyBtn">Save</button>
+        </div>
+    </div>
+
+    <!-- Voice Language & Auto-Speak Strip -->
+    <div class="px-3 py-1.5 bg-white border-bottom d-flex justify-content-between align-items-center gap-2" style="font-size:11px;">
+        <select id="voiceLangSelect" class="form-select form-select-sm py-0" style="max-width:145px; font-size:11px;">
+            <option value="en-US">Voice: English</option>
+            <option value="ur-PK">Voice: Urdu (اردو)</option>
+            <option value="hi-IN">Voice: Hindi (हिन्दी)</option>
+        </select>
+        <label class="form-check-label d-inline-flex align-items-center gap-1 fw-semibold" style="cursor:pointer;">
+            <input type="checkbox" id="autoSpeakToggle" checked class="form-check-input mt-0">
+            <span>Auto-Speak</span>
+        </label>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-2.5 py-1.5 bg-white border-bottom d-flex gap-1 overflow-x-auto" style="scrollbar-width:none;">
+        <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-0 px-2 flex-shrink-0" style="font-size:10.5px;" onclick="sendQuickAgentPrompt('What is HTML?')">What is HTML?</button>
+        <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-0 px-2 flex-shrink-0" style="font-size:10.5px;" onclick="sendQuickAgentPrompt('Everest acclimatization tips')">Everest Tips</button>
+        <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-0 px-2 flex-shrink-0" style="font-size:10.5px;" onclick="sendQuickAgentPrompt('Location Rampur & K2 details')">Rampur &amp; K2</button>
+    </div>
+
+    <!-- Compact Chat Stream -->
+    <div class="ai-chat-stream" id="agentChatLog">
+        <div class="ai-msg-bubble ai-msg-bot">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong style="font-size:11px; color:var(--accent);">AI Expedition Engineer</strong>
+                <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold" style="font-size:11px; color:var(--olive);" onclick="speakOutLoud('Welcome to Alpine Ascents! Ask me anything—about mountains or coding like What is HTML—and press Voice to hear me speak.')">
+                    [Voice / بولیں]
+                </button>
+            </div>
+            <div>Ask me anything (e.g., <em>&ldquo;What is HTML?&rdquo;</em>, Mount Everest, K2, or Location Rampur) and tap <strong>Voice (بولیں)</strong> to hear the reply spoken aloud!</div>
+        </div>
+    </div>
+
+    <!-- Compact Message Input Form -->
+    <form id="agentChatForm" class="p-2 bg-white border-top d-flex align-items-center gap-1.5">
+        <button type="button" id="voiceSpeakBtn" class="btn btn-sm btn-warning fw-bold px-2 flex-shrink-0" title="Speak Reply">
+            <i class="bi bi-volume-up-fill"></i> بولیں
+        </button>
+        <input
+            type="text"
+            id="agentPromptInput"
+            class="form-control form-control-sm"
+            placeholder="Write anything..."
+            autocomplete="off"
+        >
+        <button type="submit" id="sendAgentBtn" class="btn btn-sm btn-dark fw-bold px-2.5 flex-shrink-0">
+            <i class="bi bi-send-fill"></i>
+        </button>
+    </form>
+</div>
+
+<!-- BOTTOM SCROLLING TICKER (LIVE TIME, DATE & ACTIVE PEAK — PAUSES ON HOVER) -->
+<div class="ticker">
+    <div class="ticker-text" id="bottomTickerText">
+        Loading live Alpine Ascents telemetry...
+    </div>
+</div>
+
+<!-- READINESS KIT MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-backpack2"></i> Expedition Readiness Kit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+            <span class="fw-bold">Selected Items:</span>
+            <span class="price" id="cartTotal">0 Items</span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="clearKit()">Clear</button>
+        <button type="button" class="main-btn" onclick="confirmKitDispatch()">Confirm Dispatch <i class="bi bi-check2-circle"></i></button>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- PEAK / GUIDE DETAILS MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title" id="pmTitle">Peak Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <img id="pmImg" class="modal-product-img mb-3" src="" alt="Peak">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-warning text-dark" id="pmCat">Region</span>
+            <span class="price" id="pmPrice">8,848.86m</span>
+        </div>
+        <p class="small text-muted" id="pmDesc"></p>
+        <p class="small mb-0"><strong>Coordinates:</strong> <span id="pmIng"></span></p>
+    </div>
+    <div class="modal-footer d-flex justify-content-between">
+        <a id="pmYoutubeLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="olive-btn">
+            <i class="bi bi-youtube"></i> Watch on YouTube
+        </a>
+        <button type="button" class="main-btn" id="pmAddBtn">Focus on Inline Map</button>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- GALLERY LIGHTBOX MODAL -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title" id="gmTitle">Alpine Media Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body text-center p-2 bg-dark">
+        <img id="gmImg" src="" class="img-fluid rounded" style="max-height:72vh; object-fit:contain;" alt="Alpine Media Preview">
+    </div>
+</div>
+</div>
+</div>
+
+<!-- GUIDE BRIEFING MODAL -->
+<div class="modal fade" id="offerModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title" id="omTitle">Field Briefing</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <p id="omDesc" class="mb-0"></p>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- Bootstrap 5.3 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =========================================================================
+// 1. 49 PEAKS & LOCATIONS DIRECTORY (MOUNT EVEREST #1, K2 #2, RAMPUR INCL.)
+// =========================================================================
+const PEAK_IMAGES = [
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1464278533981-564dec0e4ae6?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80"
+];
+
+const EXPEDITION_HUBS = [
+    { id: "everest", name: "Mount Everest (Sagarmatha)", region: "Karakoram & Himalaya", lat: 27.9881, lng: 86.9250, elevNum: 8849, elev: "8,848.86m", ytQuery: "Mount+Everest+summit+expedition", story: "World's highest mountain (#1 on Earth) straddling Nepal and Tibet, requiring phased acclimatization rotations and strict turnaround discipline." },
+    { id: "k2", name: "K2 (Chhogori)", region: "Karakoram & Himalaya", lat: 35.8825, lng: 76.5133, elevNum: 8611, elev: "8,611m", ytQuery: "K2+mountain+climb+Karakoram", story: "World's second-highest peak and the Savage Mountain in the Karakoram—steep mixed ice, technical ridges, and severe weather demand elite precision." },
+    { id: "kangchenjunga", name: "Kangchenjunga", region: "Karakoram & Himalaya", lat: 27.7025, lng: 88.1475, elevNum: 8586, elev: "8,586m", ytQuery: "Kangchenjunga+mountain+climb", story: "Third-highest mountain on Earth with massive glaciated faces and long, committing high-altitude approaches." },
+    { id: "lhotse", name: "Lhotse", region: "Karakoram & Himalaya", lat: 27.9617, lng: 86.9333, elevNum: 8516, elev: "8,516m", ytQuery: "Lhotse+mountain+climbing", story: "Linked to Everest via the South Col, culminating in a steep couloir and knife-edge summit crest." },
+    { id: "makalu", name: "Makalu", region: "Karakoram & Himalaya", lat: 27.8891, lng: 87.0889, elevNum: 8485, elev: "8,485m", ytQuery: "Makalu+mountain+expedition", story: "Four-sided pyramid peak famed for exposed rock pitches, corniced ridges, and high wind exposure." },
+    { id: "cho-oyu", name: "Cho Oyu", region: "Karakoram & Himalaya", lat: 28.0942, lng: 86.6608, elevNum: 8188, elev: "8,188m", ytQuery: "Cho+Oyu+mountain+climb", story: "Sixth-highest peak, often used as a high-altitude training giant before attempting steeper eight-thousanders." },
+    { id: "dhaulagiri", name: "Dhaulagiri I", region: "Karakoram & Himalaya", lat: 28.6961, lng: 82.8875, elevNum: 8167, elev: "8,167m", ytQuery: "Dhaulagiri+mountain+expedition", story: "Towering above the deep Kali Gandaki gorge with dramatic relief and rapid weather shifts." },
+    { id: "manaslu", name: "Manaslu", region: "Karakoram & Himalaya", lat: 28.5497, lng: 84.5597, elevNum: 8163, elev: "8,163m", ytQuery: "Manaslu+mountain+climb", story: "Eighth-highest mountain in the world, featuring glacier crossings, serac zones, and a narrow summit ridge." },
+    { id: "nanga-parbat", name: "Nanga Parbat", region: "Karakoram & Himalaya", lat: 35.2375, lng: 74.5892, elevNum: 8125, elev: "8,125m", ytQuery: "Nanga+Parbat+Diamir+Rupal", story: "Home to the massive Rupal Face and steep Diamir flank in the western Himalaya." },
+    { id: "annapurna-i", name: "Annapurna I", region: "Karakoram & Himalaya", lat: 28.5961, lng: 83.8203, elevNum: 8091, elev: "8,091m", ytQuery: "Annapurna+I+mountain+climb", story: "First eight-thousander summited (1950), renowned for steep avalanche-prone slopes and technical commitment." },
+    { id: "gasherbrum-i", name: "Gasherbrum I (Hidden Peak)", region: "Karakoram & Himalaya", lat: 35.7244, lng: 76.6964, elevNum: 8080, elev: "8,080m", ytQuery: "Gasherbrum+I+Karakoram+climb", story: "Remote Baltoro glacier peak featuring steep snow and ice couloirs in the upper Karakoram." },
+    { id: "broad-peak", name: "Broad Peak", region: "Karakoram & Himalaya", lat: 35.8117, lng: 76.5656, elevNum: 8051, elev: "8,051m", ytQuery: "Broad+Peak+Karakoram+expedition", story: "Long undulating ridge near K2 with sustained high-altitude snow and mixed climbing." },
+    { id: "gasherbrum-ii", name: "Gasherbrum II", region: "Karakoram & Himalaya", lat: 35.7575, lng: 76.6533, elevNum: 8035, elev: "8,035m", ytQuery: "Gasherbrum+II+mountain+climb", story: "Classic Karakoram eight-thousander approached up the upper Baltoro and South Gasherbrum Glacier." },
+    { id: "shishapangma", name: "Shishapangma", region: "Karakoram & Himalaya", lat: 28.3569, lng: 85.7789, elevNum: 8027, elev: "8,027m", ytQuery: "Shishapangma+Himalaya+peak", story: "The sole eight-thousander lying entirely within Tibet, with a snowy summit ridge and high-altitude pass." },
+    { id: "rampur-hub", name: "Location Rampur (رام پور پہاڑ)", region: "Karakoram & Himalaya", lat: 31.5015, lng: 77.6245, elevNum: 1350, elev: "1,350m", ytQuery: "Rampur+mountain+location+climb", story: "Scenic mountain staging hub surrounded by steep forested slopes, ridge trails, and high-altitude valley approaches." },
+    { id: "rakaposhi", name: "Rakaposhi", region: "Karakoram & Himalaya", lat: 36.1436, lng: 74.4889, elevNum: 7788, elev: "7,788m", ytQuery: "Rakaposhi+mountain+Karakoram", story: "Famous for one of the steepest continuous mountain faces on Earth rising directly above the Hunza valley." },
+    { id: "tirich-mir", name: "Tirich Mir", region: "Karakoram & Himalaya", lat: 36.2519, lng: 71.8439, elevNum: 7708, elev: "7,708m", ytQuery: "Tirich+Mir+Hindu+Kush+peak", story: "Highest peak of the Hindu Kush range, demanding glacier navigation and sustained cold-weather endurance." },
+    { id: "muztagh-tower", name: "Muztagh Tower", region: "Karakoram & Himalaya", lat: 35.8436, lng: 76.2836, elevNum: 7273, elev: "7,273m", ytQuery: "Muztagh+Tower+climb", story: "Dramatic twin-summit granite spire overlooking the Baltoro Glacier." },
+    { id: "ama-dablam", name: "Ama Dablam", region: "Karakoram & Himalaya", lat: 27.8617, lng: 86.8614, elevNum: 6812, elev: "6,812m", ytQuery: "Ama+Dablam+Khumbu+climb", story: "Sculpted granite and ice tower in the Khumbu known for exposed ridge climbing and fixed lines." },
+    { id: "spantik", name: "Spantik (Golden Peak)", region: "Karakoram & Himalaya", lat: 35.9511, lng: 75.0672, elevNum: 7027, elev: "7,027m", ytQuery: "Spantik+Golden+Peak+climb", story: "Broad, sweeping southeast ridge in the Karakoram offering high-altitude glacier and snow ridge experience." },
+    { id: "kongur-tagh", name: "Kongur Tagh", region: "Karakoram & Himalaya", lat: 38.5936, lng: 75.3133, elevNum: 7649, elev: "7,649m", ytQuery: "Kongur+Tagh+Pamir+mountain", story: "Highest peak of the Kongur Shan range on the edge of the Pamirs." },
+    { id: "nanda-devi", name: "Nanda Devi", region: "Karakoram & Himalaya", lat: 30.3767, lng: 79.9711, elevNum: 7816, elev: "7,816m", ytQuery: "Nanda+Devi+Himalaya+peak", story: "Ringed by a formidable sanctuary of high peaks in Garhwal with technical ridge approaches." },
+    { id: "baruntse", name: "Baruntse", region: "Karakoram & Himalaya", lat: 27.8722, lng: 86.9778, elevNum: 7129, elev: "7,129m", ytQuery: "Baruntse+Nepal+expedition", story: "High Himalayan peak between Makalu and Everest featuring glacier plateaus and steep snow slopes." },
+    { id: "pumori", name: "Pumori", region: "Karakoram & Himalaya", lat: 28.0144, lng: 86.8283, elevNum: 7161, elev: "7,161m", ytQuery: "Pumori+mountain+Everest+region", story: "Often called the Daughter of Everest, rising above Gorak Shep with sharp snow and ice faces." },
+    { id: "mont-blanc", name: "Mont Blanc", region: "Alps & Europe", lat: 45.8326, lng: 6.8652, elevNum: 4808, elev: "4,808m", ytQuery: "Mont+Blanc+Chamonix+climb", story: "Highest summit in the Alps, straddling France and Italy with glaciated routes and crevasse hazards." },
+    { id: "matterhorn", name: "Matterhorn", region: "Alps & Europe", lat: 45.9766, lng: 7.6586, elevNum: 4478, elev: "4,478m", ytQuery: "Matterhorn+Hornli+ridge+climb", story: "Iconic four-faced pyramid above Zermatt requiring confident rock scrambling, route finding, and timing." },
+    { id: "monte-rosa", name: "Monte Rosa (Dufourspitze)", region: "Alps & Europe", lat: 45.9369, lng: 7.8669, elevNum: 4634, elev: "4,634m", ytQuery: "Monte+Rosa+Dufourspitze+Alps", story: "Second-highest mountain in the Alps with expansive high-altitude glaciated ridges." },
+    { id: "eiger", name: "Eiger", region: "Alps & Europe", lat: 46.5744, lng: 8.0053, elevNum: 3967, elev: "3,967m", ytQuery: "Eiger+North+Face+climb", story: "Legendary Swiss alpine peak famous for its steep rock and ice walls." },
+    { id: "grand-combin", name: "Grand Combin", region: "Alps & Europe", lat: 45.9378, lng: 7.2969, elevNum: 4314, elev: "4,314m", ytQuery: "Grand+Combin+Swiss+Alps", story: "Massive glaciated massif in the Valais Alps with serac-guarded approaches." },
+    { id: "dent-blanche", name: "Dent Blanche", region: "Alps & Europe", lat: 46.0336, lng: 7.6119, elevNum: 4357, elev: "4,357m", ytQuery: "Dent+Blanche+ridge+climb", story: "Sharp granite pyramid in the Pennine Alps with airy ridge traverses." },
+    { id: "piz-bernina", name: "Piz Bernina", region: "Alps & Europe", lat: 46.3822, lng: 9.9081, elevNum: 4049, elev: "4,049m", ytQuery: "Piz+Bernina+Bianchi+ridge", story: "Easternmost four-thousand-meter peak of the Alps with the famous Biancograt snow ridge." },
+    { id: "grossglockner", name: "Grossglockner", region: "Alps & Europe", lat: 47.0744, lng: 12.6939, elevNum: 3798, elev: "3,798m", ytQuery: "Grossglockner+Austria+climb", story: "Highest mountain in Austria featuring glacier travel and a narrow summit ridge." },
+    { id: "gran-paradiso", name: "Gran Paradiso", region: "Alps & Europe", lat: 45.5206, lng: 7.2669, elevNum: 4061, elev: "4,061m", ytQuery: "Gran+Paradiso+Italian+Alps", story: "Accessible four-thousander in Italy ideal for glacier crampon and rope-team fundamentals." },
+    { id: "aconcagua", name: "Aconcagua", region: "Americas", lat: -32.6532, lng: -70.0109, elevNum: 6961, elev: "6,961m", ytQuery: "Aconcagua+Andes+summit", story: "Highest peak in the Americas and Southern Hemisphere, known for strong winds and dry cold." },
+    { id: "denali", name: "Denali", region: "Americas", lat: 63.0695, lng: -151.0074, elevNum: 6190, elev: "6,190m", ytQuery: "Denali+Alaska+expedition", story: "North America's highest mountain, combining glacier travel, heavy sleds, and sub-zero temperatures." },
+    { id: "huascaran", name: "Huascaran Sur", region: "Americas", lat: -9.1217, lng: -77.6075, elevNum: 6768, elev: "6,768m", ytQuery: "Huascaran+Cordillera+Blanca", story: "Highest peak in Peru's Cordillera Blanca with steep glacial ice slopes and high-camp ridges." },
+    { id: "chimborazo", name: "Chimborazo", region: "Americas", lat: -1.4692, lng: -78.8175, elevNum: 6263, elev: "6,263m", ytQuery: "Chimborazo+Ecuador+climb", story: "Equatorial volcano in Ecuador whose summit is the farthest point from Earth's center." },
+    { id: "cotopaxi", name: "Cotopaxi", region: "Americas", lat: -0.6772, lng: -78.4361, elevNum: 5897, elev: "5,897m", ytQuery: "Cotopaxi+volcano+climb", story: "Symmetrical glaciated stratovolcano in the Ecuadorian Andes." },
+    { id: "alpamayo", name: "Alpamayo", region: "Americas", lat: -8.8794, lng: -77.6356, elevNum: 5947, elev: "5,947m", ytQuery: "Alpamayo+ice+face+climb", story: "Steep fluted ice pyramid in the Cordillera Blanca prized by technical ice climbers." },
+    { id: "mount-logan", name: "Mount Logan", region: "Americas", lat: 60.5672, lng: -140.4055, elevNum: 5959, elev: "5,959m", ytQuery: "Mount+Logan+Yukon+expedition", story: "Highest peak in Canada, featuring vast plateau glaciers and remote sub-arctic approaches." },
+    { id: "orizaba", name: "Pico de Orizaba (Citlaltepetl)", region: "Americas", lat: 19.0303, lng: -97.2697, elevNum: 5636, elev: "5,636m", ytQuery: "Pico+de+Orizaba+Mexico+climb", story: "Highest mountain in Mexico with glacier crampon slopes leading to a volcanic crater rim." },
+    { id: "fitz-roy", name: "Monte Fitz Roy", region: "Americas", lat: -49.2714, lng: -73.0431, elevNum: 3405, elev: "3,405m", ytQuery: "Fitz+Roy+Patagonia+climb", story: "Granite tower in Patagonia famous for narrow weather windows and fierce Patagonian winds." },
+    { id: "cerro-torre", name: "Cerro Torre", region: "Americas", lat: -49.2881, lng: -73.0969, elevNum: 3128, elev: "3,128m", ytQuery: "Cerro+Torre+Patagonia", story: "Rime-encrusted granite spire in the Southern Patagonian Ice Field." },
+    { id: "kilimanjaro", name: "Mount Kilimanjaro (Uhuru)", region: "Africa & Oceania", lat: -3.0674, lng: 37.3556, elevNum: 5895, elev: "5,895m", ytQuery: "Kilimanjaro+Uhuru+peak+climb", story: "Africa's highest peak, where gradual pacing and hydration determine summit success." },
+    { id: "mount-kenya", name: "Mount Kenya (Batian)", region: "Africa & Oceania", lat: -0.1521, lng: 37.3084, elevNum: 5199, elev: "5,199m", ytQuery: "Mount+Kenya+Batian+climb", story: "Equatorial alpine peak offering technical rock routes and high moorland approaches." },
+    { id: "aoraki-cook", name: "Aoraki / Mount Cook", region: "Africa & Oceania", lat: -43.5950, lng: 170.1418, elevNum: 3724, elev: "3,724m", ytQuery: "Aoraki+Mount+Cook+climb", story: "Highest mountain in New Zealand's Southern Alps with steep snow, ice, and rock ridges." },
+    { id: "mount-aspiring", name: "Mount Aspiring (Tititea)", region: "Africa & Oceania", lat: -44.3833, lng: 168.7233, elevNum: 3033, elev: "3,033m", ytQuery: "Mount+Aspiring+Tititea+climb", story: "Glaciated pyramid in New Zealand known for dramatic ridges and maritime weather." },
+    { id: "mount-wilhelm", name: "Mount Wilhelm", region: "Africa & Oceania", lat: -5.7789, lng: 145.0319, elevNum: 4509, elev: "4,509m", ytQuery: "Mount+Wilhelm+Papua+New+Guinea", story: "Highest peak in Papua New Guinea rising above tropical highland valleys." },
+    { id: "carstensz-pyramid", name: "Puncak Jaya (Carstensz Pyramid)", region: "Africa & Oceania", lat: -4.0833, lng: 137.1833, elevNum: 4884, elev: "4,884m", ytQuery: "Carstensz+Pyramid+Puncak+Jaya", story: "Highest peak in Oceania with steep tropical limestone walls and remote helicopter/trek access." }
+];
+
+let activeHubIndex = 0;
+let mapZoom = 1.0;
+let readinessKit = [];
+
+let customPlan = {
+    tier: "8,000m+ Giant",
+    days: 48,
+    objective: "Mount Everest (8,848.86m)",
+    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+};
+
+function buildInlineMapUrl(lat, lng, zoom) {
+    const span = Math.max(0.03, 0.16 / zoom);
+    const minLon = (lng - span).toFixed(4);
+    const minLat = (lat - span * 0.8).toFixed(4);
+    const maxLon = (lng + span).toFixed(4);
+    const maxLat = (lat + span * 0.8).toFixed(4);
+    return `https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=mapnik&marker=${lat.toFixed(4)}%2C${lng.toFixed(4)}`;
+}
+
+function selectHubOnInlineMap(index, scrollToMap) {
+    const hub = EXPEDITION_HUBS[index] || EXPEDITION_HUBS[0];
+    activeHubIndex = index;
+    mapZoom = 1.0;
+
+    document.getElementById("activeHubTitle").textContent = `#${index + 1} ${hub.name} — ${hub.region}`;
+    document.getElementById("activeHubCoords").textContent = `${hub.lat.toFixed(4)}° N/S, ${hub.lng.toFixed(4)}° E/W • Elevation: ${hub.elev}`;
+    document.getElementById("activeHubStory").textContent = hub.story;
+    document.getElementById("mapPinName").textContent = `#${index + 1} ${hub.name} (${hub.elev})`;
+    document.getElementById("mapZoomLabel").textContent = `ZOOM ${mapZoom.toFixed(1)}x`;
+    document.getElementById("inlineLocationMapFrame").src = buildInlineMapUrl(hub.lat, hub.lng, mapZoom);
+    document.getElementById("openGoogleMapsLink").href = `https://www.google.com/maps/search/?api=1&query=${hub.lat},${hub.lng}`;
+    document.getElementById("inlineHubYoutubeBtn").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(hub.ytQuery)}`;
+
+    updateBottomTicker();
+    applyFilters();
+
+    if (scrollToMap) {
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+function selectPeakById(id) {
+    const foundIdx = EXPEDITION_HUBS.findIndex(h => h.id === id);
+    selectHubOnInlineMap(foundIdx >= 0 ? foundIdx : 0, true);
+}
+
+function adjustMapZoom(delta) {
+    mapZoom = Math.min(2.0, Math.max(0.8, mapZoom + delta));
+    const hub = EXPEDITION_HUBS[activeHubIndex] || EXPEDITION_HUBS[0];
+    document.getElementById("mapZoomLabel").textContent = `ZOOM ${mapZoom.toFixed(1)}x`;
+    document.getElementById("inlineLocationMapFrame").src = buildInlineMapUrl(hub.lat, hub.lng, mapZoom);
+}
+
+function locateUserGps() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude } = pos.coords;
+        document.getElementById("activeHubTitle").textContent = "Your Live GPS Position";
+        document.getElementById("activeHubCoords").textContent = `${latitude.toFixed(4)}°, ${longitude.toFixed(4)}° • Live Device Telemetry`;
+        document.getElementById("mapPinName").textContent = "YOU (LIVE GPS)";
+        document.getElementById("inlineLocationMapFrame").src = buildInlineMapUrl(latitude, longitude, mapZoom);
+        document.getElementById("openGoogleMapsLink").href = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+    });
+}
+
+function renderPeaksGrid(list) {
+    const container = document.getElementById("productContainer");
+    document.getElementById("resultCount").textContent = list.length;
+
+    if (!list.length) {
+        container.innerHTML = `<div class="col-12 text-center py-5"><h5>No peaks matched your search.</h5><button class="dark-btn mt-2" onclick="resetFilters()">Show All 49 Peaks</button></div>`;
+        return;
+    }
+
+    container.innerHTML = list.map(item => {
+        const { hub, originalIndex } = item;
+        const imgSrc = PEAK_IMAGES[originalIndex % PEAK_IMAGES.length];
+        const isSelected = originalIndex === activeHubIndex;
+        return `
+        <div class="col-sm-6 col-md-4">
+            <div class="product-card ${isSelected ? "active-peak-card" : ""}">
+                <div class="product-img-wrap" onclick="selectHubOnInlineMap(${originalIndex}, true)">
+                    <span class="category-pill">#${originalIndex + 1} &bull; ${hub.region}</span>
+                    <img src="${imgSrc}" alt="${hub.name}" loading="lazy" onerror="this.src='https://placehold.co/600x420/26160f/f5b749?text=${encodeURIComponent(hub.name)}'">
+                </div>
+                <div class="product-info">
+                    <h5 onclick="selectHubOnInlineMap(${originalIndex}, true)">#${originalIndex + 1} ${hub.name}</h5>
+                    <p class="small text-muted mb-2">${hub.story}</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price">${hub.elev}</span>
+                        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(hub.ytQuery)}" target="_blank" rel="noopener noreferrer" class="small fw-bold" style="color:var(--accent);">YouTube &rarr;</a>
+                    </div>
+                    <div class="d-flex gap-2 mt-auto">
+                        <button type="button" class="product-btn" onclick="selectHubOnInlineMap(${originalIndex}, true)">
+                            <i class="bi bi-geo-alt-fill"></i> View on Map
+                        </button>
+                        <button type="button" class="dark-btn px-2.5" onclick="openPeakModal(${originalIndex})" title="Peak Info">
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        `;
+    }).join("");
+}
+
+function applyFilters() {
+    const region = document.getElementById("categoryFilter").value;
+    const elevFilter = document.getElementById("priceFilter").value;
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    const indexed = EXPEDITION_HUBS.map((hub, originalIndex) => ({ hub, originalIndex }));
+    const filtered = indexed.filter(({ hub }) => {
+        const matchRegion = region === "All" || hub.region === region;
+        const matchQuery = !query || hub.name.toLowerCase().includes(query) || hub.region.toLowerCase().includes(query) || hub.elev.toLowerCase().includes(query);
+        let matchElev = true;
+        if (elevFilter === "high") matchElev = hub.elevNum >= 8000;
+        else if (elevFilter === "medium") matchElev = hub.elevNum >= 5000 && hub.elevNum < 8000;
+        else if (elevFilter === "low") matchElev = hub.elevNum < 5000;
+        return matchRegion && matchQuery && matchElev;
+    });
+
+    renderPeaksGrid(filtered);
+}
+
+function resetFilters() {
+    document.getElementById("categoryFilter").value = "All";
+    document.getElementById("priceFilter").value = "all";
+    document.getElementById("searchInput").value = "";
+    applyFilters();
+}
+
+function openPeakModal(originalIndex) {
+    const hub = EXPEDITION_HUBS[originalIndex];
+    if (!hub) return;
+    const imgSrc = PEAK_IMAGES[originalIndex % PEAK_IMAGES.length];
+    document.getElementById("pmTitle").textContent = `#${originalIndex + 1} ${hub.name}`;
+    document.getElementById("pmImg").src = imgSrc;
+    document.getElementById("pmCat").textContent = hub.region;
+    document.getElementById("pmPrice").textContent = hub.elev;
+    document.getElementById("pmDesc").textContent = hub.story;
+    document.getElementById("pmIng").textContent = `${hub.lat.toFixed(4)}° N/S, ${hub.lng.toFixed(4)}° E/W`;
+    document.getElementById("pmYoutubeLink").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(hub.ytQuery)}`;
+    document.getElementById("pmAddBtn").onclick = () => {
+        selectHubOnInlineMap(originalIndex, true);
+        bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+    };
+    new bootstrap.Modal(document.getElementById("productModal")).show();
+}
+
+// =========================================================================
+// 2. CUSTOM EXPEDITION PLAN CONFIGURATOR
+// =========================================================================
+document.querySelectorAll("#sizeOptions .option-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll("#sizeOptions .option-pill").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        customPlan.tier = btn.dataset.label;
+        customPlan.days = Number(btn.dataset.price);
+        updatePlanUI();
+    });
+});
+
+document.querySelectorAll("#flavorOptions .option-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll("#flavorOptions .option-pill").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        customPlan.objective = btn.dataset.flavor;
+        customPlan.img = btn.dataset.img;
+        updatePlanUI();
+    });
+});
+
+function updatePlanUI() {
+    document.getElementById("builderSummaryTag").textContent = `${customPlan.tier} • ${customPlan.objective}`;
+    document.getElementById("builderTotal").textContent = `${customPlan.days} Days Rotation`;
+    document.getElementById("builderImg").src = customPlan.img;
+}
+
+function addCustomPlanToKit() {
+    const note = document.getElementById("cakeMessage").value.trim();
+    const label = `${customPlan.objective} (${customPlan.tier})${note ? ` — "${note}"` : ""}`;
+    addToKit(label, `${customPlan.days} Days Schedule`, customPlan.img);
+    document.getElementById("cakeMessage").value = "";
+}
+
+// =========================================================================
+// 3. EXPEDITION READINESS KIT MODAL
+// =========================================================================
+function addToKit(name, tag, img) {
+    const existing = readinessKit.find(item => item.name === name);
+    if (existing) existing.qty += 1;
+    else readinessKit.push({ name, tag, img, qty: 1 });
+    updateKitUI();
+}
+
+function updateKitUI() {
+    const count = readinessKit.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("kitCount").textContent = count;
+    document.getElementById("cartTotal").textContent = `${count} Item${count === 1 ? "" : "s"}`;
+
+    const listEl = document.getElementById("cartItems");
+    if (!readinessKit.length) {
+        listEl.innerHTML = `<p class="text-center text-muted my-3">Your expedition readiness kit is currently empty.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = readinessKit.map((item, idx) => `
+        <div class="cart-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <img src="${item.img}" width="44" height="44" class="rounded object-fit-cover" alt="${item.name}">
+                <div>
+                    <div class="fw-bold small">${item.name}</div>
+                    <div class="small text-muted">${item.tag} &times; ${item.qty}</div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="changeKitQty(${idx}, -1)">-</button>
+                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="changeKitQty(${idx}, 1)">+</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function changeKitQty(index, delta) {
+    readinessKit[index].qty += delta;
+    if (readinessKit[index].qty <= 0) readinessKit.splice(index, 1);
+    updateKitUI();
+}
+
+function clearKit() {
+    readinessKit = [];
+    updateKitUI();
+}
+
+function confirmKitDispatch() {
+    if (!readinessKit.length) return;
+    openGuideDetail("Expedition Kit Logged", "Your selected alpine hardware and acclimatization plan have been registered with Dispatch #00048292.");
+    clearKit();
+    bootstrap.Modal.getInstance(document.getElementById("cartModal")).hide();
+}
+
+function openGallery(src, title) {
+    document.getElementById("gmImg").src = src;
+    document.getElementById("gmTitle").textContent = title;
+    new bootstrap.Modal(document.getElementById("galleryModal")).show();
+}
+
+function openGuideDetail(title, desc) {
+    document.getElementById("omTitle").textContent = title;
+    document.getElementById("omDesc").textContent = desc;
+    new bootstrap.Modal(document.getElementById("offerModal")).show();
+}
+
+// Checklist counter
+document.querySelectorAll(".checklist-item").forEach(cb => {
+    cb.addEventListener("change", () => {
+        const checked = document.querySelectorAll(".checklist-item:checked").length;
+        document.getElementById("checklistCounter").textContent = `${checked} / 4 checked`;
+    });
+});
+
+// =========================================================================
+// 4. EXPEDITION JOURNAL (जर्न) + HIDDEN GEMINI API KEY + COMPACT AI AGENT
+// =========================================================================
+const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6Kh8YA40Kop8gkMn1UxuFIsmD0tKSRJEUImTYXmtgyb4Q";
+const GEMINI_ENDPOINT_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+const GEMINI_KEY_STORAGE = "alpine_ascents_gemini_api_key";
+
+let activeGeminiKey = DEFAULT_GEMINI_API_KEY;
+try {
+    const stored = localStorage.getItem(GEMINI_KEY_STORAGE);
+    if (stored && stored.trim()) activeGeminiKey = stored.trim();
+} catch (_) {}
+
+const journalApiKeyInput = document.getElementById("journalApiKeyInput");
+const geminiApiKeyInput = document.getElementById("geminiApiKeyInput");
+const journalApiStatusBox = document.getElementById("journalApiStatusBox");
+
+function syncHiddenApiKeys(val) {
+    activeGeminiKey = (val || "").trim();
+    if (journalApiKeyInput) journalApiKeyInput.value = activeGeminiKey;
+    if (geminiApiKeyInput) geminiApiKeyInput.value = activeGeminiKey;
+    try {
+        if (activeGeminiKey) localStorage.setItem(GEMINI_KEY_STORAGE, activeGeminiKey);
+    } catch (_) {}
+}
+syncHiddenApiKeys(activeGeminiKey);
+
+document.getElementById("toggleJournalKeyVisBtn")?.addEventListener("click", () => {
+    const isPwd = journalApiKeyInput.type === "password";
+    journalApiKeyInput.type = isPwd ? "text" : "password";
+    document.getElementById("toggleJournalKeyVisBtn").innerHTML = isPwd
+        ? '<i class="bi bi-eye-fill"></i>'
+        : '<i class="bi bi-eye-slash-fill"></i>';
+});
+
+document.getElementById("journalSaveApiKeyBtn")?.addEventListener("click", () => {
+    syncHiddenApiKeys(journalApiKeyInput.value);
+    journalApiKeyInput.type = "password";
+    journalApiStatusBox.textContent = "Saved & Hidden: API key synced with AI Expedition Agent.";
+});
+
+document.getElementById("saveAgentKeyBtn")?.addEventListener("click", () => {
+    syncHiddenApiKeys(geminiApiKeyInput.value);
+    geminiApiKeyInput.type = "password";
+    document.getElementById("agentKeyModeTag").textContent = "Saved & Hidden";
+});
+
+document.getElementById("toggleAgentKeyRowBtn")?.addEventListener("click", () => {
+    const drawer = document.getElementById("agentKeyDrawer");
+    drawer.style.display = drawer.style.display === "none" ? "block" : "none";
+});
+
+// Journal entries
+let journalEntries = [
+    {
+        peak: "Mount Everest (#1 Highest Peak)",
+        elev: "8,848.86m • South Col Telemetry",
+        note: "Logged acclimatization rotation schedule and verified oxygen & crampon readiness."
+    },
+    {
+        peak: "Location Rampur (رام پور پہاڑ)",
+        elev: "1,350m • Valley & Ridge Trail",
+        note: "Completed ridge endurance ascent and verified inline map coordinates."
+    }
+];
+
+function renderJournalEntries() {
+    const listEl = document.getElementById("journalEntriesList");
+    if (!listEl) return;
+    listEl.innerHTML = journalEntries.map((item, idx) => `
+        <div class="pb-2 mb-2 border-bottom">
+            <div class="d-flex justify-content-between align-items-center">
+                <strong class="small">${item.peak}</strong>
+                <button type="button" class="btn btn-link p-0 small text-decoration-none" style="color:var(--olive);" onclick="speakOutLoud('${item.peak.replace(/'/g, "\\'")}. ${item.note.replace(/'/g, "\\'")}')">
+                    <i class="bi bi-volume-up-fill"></i> Speak
+                </button>
+            </div>
+            <div class="small text-warning fw-semibold">${item.elev}</div>
+            <p class="small text-muted mb-0">${item.note}</p>
+        </div>
+    `).join("");
+}
+renderJournalEntries();
+
+document.getElementById("journalEntryForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const peak = document.getElementById("journalPeakInput").value.trim();
+    const elev = document.getElementById("journalElevInput").value.trim();
+    const note = document.getElementById("journalNoteInput").value.trim();
+    journalEntries.unshift({ peak, elev, note });
+    renderJournalEntries();
+    e.target.reset();
+});
+
+function speakLatestJournal() {
+    if (journalEntries[0]) {
+        speakOutLoud(`${journalEntries[0].peak}. ${journalEntries[0].note}`);
+    }
+}
+
+// Compact AI Expedition Agent Box Toggle & Speech
+function toggleAiAgentBox(forceState) {
+    const box = document.getElementById("aiCompactBox");
+    if (!box) return;
+    const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
+    box.classList.toggle("open", shouldOpen);
+    if (shouldOpen) {
+        setTimeout(() => document.getElementById("agentPromptInput")?.focus(), 120);
+    }
+}
+
+let lastAiReply = "Welcome to Alpine Ascents! Ask me anything—about mountains or coding like What is HTML—and press Voice to hear me speak.";
+
+function speakOutLoud(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[*#_`<>]/g, "").trim();
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = document.getElementById("voiceLangSelect")?.value || "en-US";
+        const voiceBtn = document.getElementById("voiceSpeakBtn");
+        utter.onstart = () => voiceBtn?.classList.add("speaking-pulse");
+        utter.onend = () => voiceBtn?.classList.remove("speaking-pulse");
+        utter.onerror = () => voiceBtn?.classList.remove("speaking-pulse");
+        window.speechSynthesis.speak(utter);
+    } catch (_) {}
+}
+
+function stopAgentSpeech() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    document.getElementById("voiceSpeakBtn")?.classList.remove("speaking-pulse");
+}
+
+document.getElementById("voiceSpeakBtn")?.addEventListener("click", () => {
+    const typed = document.getElementById("agentPromptInput").value.trim();
+    if (typed) {
+        sendAgentMessage(typed);
+    } else {
+        speakOutLoud(lastAiReply);
+    }
+});
+
+// Smart General + Mountaineering Fallback Answers (Handles "What is HTML?", coding, science & peaks)
+function generateSmartAssistantReply(prompt) {
+    const q = prompt.trim().toLowerCase();
+
+    if (q.includes("html")) {
+        return "HTML (HyperText Markup Language) is the standard markup language used to structure web pages and web applications. It uses elements and tags—such as headings, paragraphs, links, images, forms, and sections—to organize content so browsers can display it cleanly alongside CSS for styling and JavaScript for interactivity.";
+    }
+    if (q.includes("css")) {
+        return "CSS (Cascading Style Sheets) controls the visual presentation of HTML elements—including layout grids, colors, typography, spacing, responsive breakpoints, and GPU-accelerated animations.";
+    }
+    if (q.includes("javascript") || q.includes("js")) {
+        return "JavaScript is the programming language of the web that adds dynamic behavior, API calls, interactive maps, voice synthesis, and real-time DOM updates to HTML pages.";
+    }
+    if (q.includes("everest")) {
+        return "Mount Everest (8,848.86m) is the #1 highest mountain on Earth. Safe ascents rely on phased Climb High, Sleep Low acclimatization rotations, hydration, and strict summit turnaround times.";
+    }
+    if (q.includes("k2") || q.includes("rampur")) {
+        return "K2 (8,611m) is the second-highest mountain on Earth in the Karakoram, and Location Rampur (1,350m) is a scenic mountain ridge staging hub. Both are selectable in the inline map above.";
+    }
+    if (q.includes("hape") || q.includes("hace") || q.includes("altitude")) {
+        return "HAPE (high-altitude pulmonary edema) causes resting breathlessness and cough, while HACE (high-altitude cerebral edema) causes confusion and loss of balance. Immediate descent to lower elevation is essential.";
+    }
+    if (q.includes("hello") || q.includes("hi") || q.includes("salam")) {
+        return "Hello! I am your AI Expedition Engineer. Ask me any general question (such as What is HTML) or any mountaineering question, and tap Voice (بولیں) to hear the answer spoken aloud.";
+    }
+    return `Answer for "${prompt.trim()}": Here is a clear overview—break the topic into core fundamentals, verify key facts step by step, and apply practical best practices. You can also explore Mount Everest (#1 at 8,848.86m), K2 (8,611m), and Location Rampur on the inline map above.`;
+}
+
+async function callGeminiEndpoint(apiKey, userPrompt) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+        const res = await fetch(GEMINI_ENDPOINT_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+                systemInstruction: {
+                    parts: [{ text: "You are a helpful AI Expedition Engineer and general knowledge assistant. Give clear, concise, accurate answers to both mountaineering and general/technical questions (like HTML, programming, science) suitable for text-to-speech." }]
+                },
+                contents: [{ parts: [{ text: userPrompt }] }]
+            }),
+            signal: controller.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
+        if (!text) throw new Error("Empty response");
+        return text;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function appendAgentBubble(text, isUser, badgeText) {
+    const log = document.getElementById("agentChatLog");
+    if (!log) return null;
+    const div = document.createElement("div");
+    div.className = `ai-msg-bubble ${isUser ? "ai-msg-user" : "ai-msg-bot"}`;
+
+    if (isUser) {
+        div.textContent = text;
+    } else {
+        div.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                <strong style="font-size:10.5px; color:var(--accent);">AI Engineer &bull; ${badgeText || "Ready"}</strong>
+                <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold speak-reply-link" style="font-size:10.5px; color:var(--olive);">
+                    [Voice / بولیں]
+                </button>
+            </div>
+            <div class="reply-body" style="white-space:pre-line;"></div>
+        `;
+        div.querySelector(".reply-body").textContent = text;
+        div.querySelector(".speak-reply-link").addEventListener("click", () => speakOutLoud(text));
+    }
+
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+}
+
+let agentBusy = false;
+async function sendAgentMessage(rawText) {
+    const prompt = (rawText || "").trim();
+    if (!prompt || agentBusy) return;
+
+    document.getElementById("agentPromptInput").value = "";
+    appendAgentBubble(prompt, true);
+    const pendingEl = appendAgentBubble("Thinking & preparing spoken answer...", false, "Sending");
+    agentBusy = true;
+
+    let reply = "";
+    let source = "Gemini + Alpine Engine";
+    const key = (geminiApiKeyInput?.value || activeGeminiKey || "").trim();
+
+    if (key) {
+        try {
+            reply = await callGeminiEndpoint(key, prompt);
+            source = "Google Gemini API";
+        } catch (_) {
+            reply = generateSmartAssistantReply(prompt);
+            source = "Smart Assistant";
+        }
+    } else {
+        reply = generateSmartAssistantReply(prompt);
+        source = "Smart Assistant";
+    }
+
+    if (pendingEl && pendingEl.parentNode) {
+        pendingEl.parentNode.removeChild(pendingEl);
+    }
+
+    lastAiReply = reply;
+    appendAgentBubble(reply, false, source);
+    agentBusy = false;
+
+    if (document.getElementById("autoSpeakToggle")?.checked) {
+        speakOutLoud(reply);
+    }
+}
+
+function sendQuickAgentPrompt(q) {
+    toggleAiAgentBox(true);
+    sendAgentMessage(q);
+}
+
+document.getElementById("agentChatForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    sendAgentMessage(document.getElementById("agentPromptInput").value);
+});
+
+document.getElementById("contactForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    openGuideDetail("Dispatch Transmitted", "Your radio message has been logged with Alpine Ascents Basecamp Dispatch #00048292.");
+    e.target.reset();
+});
+
+// =========================================================================
+// 5. GPU 3D TILT, LIVE SECOND-BY-SECOND CLOCK, HOVER-PAUSABLE TICKER & SCROLL-SPY
+// =========================================================================
+document.querySelectorAll(".tilt-card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+    });
+});
+
+function updateBottomTicker() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const dateStr = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    const hub = EXPEDITION_HUBS[activeHubIndex] || EXPEDITION_HUBS[0];
+
+    document.getElementById("topbarClock").textContent = `${dateStr} • ${timeStr}`;
+    document.getElementById("bottomTickerText").innerHTML = `
+        ⏱️ LIVE TIME: <strong>${timeStr}</strong> &nbsp;&bull;&nbsp; 📅 DATE: <strong>${dateStr}</strong> &nbsp;&bull;&nbsp; 🏔️ ACTIVE PEAK: <strong>#${activeHubIndex + 1} ${hub.name} (${hub.elev})</strong> &nbsp;&bull;&nbsp; 🧭 49 PEAKS &amp; LOCATION RAMPUR ONLINE &nbsp;&bull;&nbsp; 🎙️ HOVER MOUSE TO PAUSE TICKER
+    `;
+}
+setInterval(updateBottomTicker, 1000);
+updateBottomTicker();
+
+let climbersOnline = Number(localStorage.getItem("aa_climbers") || 1482) + 1;
+localStorage.setItem("aa_climbers", climbersOnline);
+document.getElementById("visitorCount").textContent = climbersOnline.toLocaleString();
+
+// Smooth Scroll Reveal Observer (Never leaves elements invisible)
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.remove("reveal-pending");
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+document.querySelectorAll(".reveal").forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight) {
+        el.classList.add("reveal-pending");
+    } else {
+        el.classList.add("visible");
+    }
+    revealObserver.observe(el);
+});
+
+// Scroll-Spy + Auto-Sliding Top Gold Pill & Floating Side Icon Dock
+const navLinks = Array.from(document.querySelectorAll("#mainNavList .nav-link"));
+const navSliderPill = document.getElementById("navSliderPill");
+const navScrollWrap = document.getElementById("navScrollWrap");
+const dockItems = Array.from(document.querySelectorAll("#sideDock .dock-item"));
+const sideDockSlider = document.getElementById("sideDockSlider");
+
+const trackedSections = navLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+function moveSliderToLink(activeLink) {
+    if (!activeLink || !navSliderPill) return;
+    navLinks.forEach(l => l.classList.remove("active"));
+    activeLink.classList.add("active");
+
+    const left = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+    navSliderPill.style.width = `${width}px`;
+    navSliderPill.style.transform = `translate3d(${left}px, 0, 0)`;
+
+    if (navScrollWrap) {
+        const targetScroll = left - navScrollWrap.clientWidth / 2 + width / 2;
+        navScrollWrap.scrollTo({ left: targetScroll, behavior: "smooth" });
+    }
+
+    const href = activeLink.getAttribute("href");
+    const dockIndex = dockItems.findIndex(d => d.getAttribute("href") === href);
+    if (dockIndex !== -1 && sideDockSlider) {
+        dockItems.forEach(d => d.classList.remove("active"));
+        dockItems[dockIndex].classList.add("active");
+        sideDockSlider.style.transform = `translate3d(0, ${dockIndex * 38}px, 0)`;
+    }
+}
+
+function updateActiveNavOnScroll() {
+    const scrollPos = window.scrollY + 180;
+    let currentSection = trackedSections[0];
+
+    for (const sec of trackedSections) {
+        if (sec.offsetTop <= scrollPos) {
+            currentSection = sec;
+        }
+    }
+
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 40) {
+        currentSection = trackedSections[trackedSections.length - 1];
+    }
+
+    if (currentSection) {
+        const targetLink = navLinks.find(l => l.getAttribute("href") === `#${currentSection.id}`);
+        if (targetLink && !targetLink.classList.contains("active")) {
+            moveSliderToLink(targetLink);
+        }
+    }
+}
+
+let scrollTicking = false;
+window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+            updateActiveNavOnScroll();
+            scrollTicking = false;
+        });
+        scrollTicking = true;
+    }
+}, { passive: true });
+
+window.addEventListener("resize", () => {
+    const active = document.querySelector("#mainNavList .nav-link.active");
+    if (active) moveSliderToLink(active);
+});
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => moveSliderToLink(link));
+});
+
+dockItems.forEach(item => {
+    item.addEventListener("click", () => {
+        const targetLink = navLinks.find(l => l.getAttribute("href") === item.getAttribute("href"));
+        if (targetLink) moveSliderToLink(targetLink);
+    });
+});
+
+window.addEventListener("load", () => {
+    const initialActive = document.querySelector("#mainNavList .nav-link.active") || navLinks[0];
+    if (initialActive) moveSliderToLink(initialActive);
+});
+
+// Initialize 49-Peak Grid & Readiness Kit
+applyFilters();
+updateKitUI();
+</script>
+</body>
+</html>
